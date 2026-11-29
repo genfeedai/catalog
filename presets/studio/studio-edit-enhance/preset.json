@@ -4,5 +4,6 @@
   "type": "image-edit",
   "description": "Better light, color and sharpness, same subject.",
   "prompt": "Improve the lighting, color balance and sharpness of this photo. Keep the subject, composition and details the same.",
-  "values": {}
+  "values": {},
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/studio-edit-enhance.webp"
 }

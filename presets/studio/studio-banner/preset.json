@@ -9,5 +9,6 @@
     "promptTemplate": "content.image.banner",
     "style": "editorial brand banner",
     "scene": "wide composition with clear negative space for a headline"
-  }
+  },
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/studio-banner.webp"
 }

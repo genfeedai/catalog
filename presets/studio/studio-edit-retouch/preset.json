@@ -4,5 +4,6 @@
   "type": "image-edit",
   "description": "Remove blemishes and distractions, change nothing else.",
   "prompt": "Remove blemishes, dust and small distractions. Leave everything else exactly as it is.",
-  "values": {}
+  "values": {},
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/studio-edit-retouch.webp"
 }

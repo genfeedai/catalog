@@ -143,5 +143,6 @@
   "titleCard": {
     "hasSeal": true,
     "treatment": "All text is brushed in ink on paper, in the final shot only. No web fonts and no text overlays."
-  }
+  },
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/cinematic-anime-short.webp"
 }

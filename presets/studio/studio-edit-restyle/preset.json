@@ -4,5 +4,6 @@
   "type": "image-edit",
   "description": "Redraw the image as an illustration, same composition.",
   "prompt": "Restyle this image as a clean, modern illustration. Keep the composition and subject recognizable.",
-  "values": {}
+  "values": {},
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/studio-edit-restyle.webp"
 }

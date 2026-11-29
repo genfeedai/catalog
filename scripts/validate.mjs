@@ -46,6 +46,16 @@ function checkItem(folder, file, fields, keys) {
   return 1;
 }
 
+// A preset's cover is the card picture in the shop: one file per preset on the public CDN.
+function checkCover(folder) {
+  const preset = readObject(`${folder}/preset.json`);
+  if (!preset || preset.coverUrl === undefined) return;
+  const expected = `https://cdn.genfeed.ai/assets/cards/presets/${preset.key}.webp`;
+  if (preset.coverUrl !== expected) {
+    errors.push(`${folder}: coverUrl must be ${expected}`);
+  }
+}
+
 function checkPresets() {
   const groups = readObject('presets/catalog.json')?.groups ?? {};
   const keys = new Set();
@@ -62,6 +72,7 @@ function checkPresets() {
         errors.push(`presets/${group}/${folder}: has a folder but is not listed in catalog.json`);
       }
       count += checkItem(`presets/${group}/${folder}`, 'preset.json', ['label', 'description'], keys);
+      checkCover(`presets/${group}/${folder}`);
     }
   }
   for (const folder of subfolders('presets')) {

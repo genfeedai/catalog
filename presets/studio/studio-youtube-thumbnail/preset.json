@@ -9,5 +9,6 @@
     "promptTemplate": "content.image.social-illustration",
     "style": "high-contrast YouTube thumbnail",
     "scene": "one expressive focal subject, clear background and room for a short headline"
-  }
+  },
+  "coverUrl": "https://cdn.genfeed.ai/assets/cards/presets/studio-youtube-thumbnail.webp"
 }

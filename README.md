@@ -21,6 +21,8 @@ Each preset is a folder, `presets/<group>/<key>/preset.json`, so a thumbnail or 
 | `cinematic` | Cinematic short presets with shot plans |
 | `b2b` | B2B playbooks with reference slots and allowed models |
 
+A preset may carry a `coverUrl`: its card picture in the shop, a 1024x1280 (4:5) webp showing what the preset makes. It is always `https://cdn.genfeed.ai/assets/cards/presets/<key>.webp`, one file per preset, replaced in place. The validator rejects any other address. A cover is card art, not a real run of the preset, so it is not an example of its output.
+
 `presets/catalog.json` lists the groups and the order the app shows the presets in.
 
 ## Keys
