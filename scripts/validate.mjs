@@ -91,24 +91,112 @@ function checkPresets() {
 }
 
 // A flat folder of <key>/<file> items, with a README.md beside them.
-function checkFlat(top, file, fields) {
+function checkFlat(top, file, fields, extra, skip = []) {
   const keys = new Set();
   let count = 0;
   for (const name of entries(top)) {
-    if (name.startsWith('.') || name === 'README.md') continue;
+    if (name.startsWith('.') || name === 'README.md' || skip.includes(name)) continue;
     if (!isFolder(`${top}/${name}`)) {
       errors.push(`${top}/${name}: expected a <key>/${file} folder`);
       continue;
     }
     count += checkItem(`${top}/${name}`, file, fields, keys);
+    extra?.(`${top}/${name}`);
   }
   return count;
+}
+
+const WORKFLOW_FIELDS = new Set([
+  'key', 'label', 'description', 'category', 'icon', 'version', 'changeSummary',
+  'isScheduleEnabled', 'schedule', 'timezone', 'routine', 'inputVariables', 'nodes', 'edges',
+]);
+const NODE_TYPES = ['genfeedAction', 'reviewGate', 'workflowInput'];
+const INPUT_TYPES = ['audio', 'image', 'json', 'number', 'select', 'text', 'video'];
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+
+// The rules of workflows/workflow.schema.json, checked without a dependency.
+function checkWorkflow(folder) {
+  const workflow = readObject(`${folder}/workflow.json`);
+  if (!workflow) return;
+  const fail = (message) => errors.push(`${folder}: ${message}`);
+  for (const field of Object.keys(workflow)) {
+    if (!WORKFLOW_FIELDS.has(field)) fail(`unknown field "${field}"`);
+  }
+  for (const field of ['description', 'category']) {
+    if (!isText(workflow[field])) fail(`${field} must be a non-empty string`);
+  }
+  for (const field of ['icon', 'schedule', 'timezone', 'changeSummary']) {
+    if (field in workflow && !isText(workflow[field])) fail(`${field} must be a non-empty string`);
+  }
+  if ('isScheduleEnabled' in workflow && typeof workflow.isScheduleEnabled !== 'boolean') {
+    fail('isScheduleEnabled must be a boolean');
+  }
+  if ('version' in workflow && !(Number.isInteger(workflow.version) && workflow.version >= 1)) {
+    fail('version must be a positive integer');
+  }
+  if ('routine' in workflow && !isObject(workflow.routine)) fail('routine must be an object');
+
+  const variables = workflow.inputVariables ?? [];
+  if (!Array.isArray(variables)) fail('inputVariables must be an array');
+  else {
+    const variableKeys = new Set();
+    for (const variable of variables) {
+      if (!isObject(variable) || !isText(variable.key) || !isText(variable.label)) {
+        fail('every input variable needs a key and a label');
+        continue;
+      }
+      if (variableKeys.has(variable.key)) fail(`input variable "${variable.key}" is used twice`);
+      variableKeys.add(variable.key);
+      if (!INPUT_TYPES.includes(variable.type)) fail(`input variable "${variable.key}" has an unknown type`);
+      if (typeof variable.required !== 'boolean') fail(`input variable "${variable.key}" needs required true or false`);
+    }
+  }
+
+  if (!Array.isArray(workflow.nodes) || workflow.nodes.length === 0) {
+    fail('nodes must be a non-empty array');
+    return;
+  }
+  const nodeIds = new Set();
+  for (const node of workflow.nodes) {
+    if (!isObject(node) || !isText(node.id)) {
+      fail('every node needs an id');
+      continue;
+    }
+    if (nodeIds.has(node.id)) fail(`node id "${node.id}" is used twice`);
+    nodeIds.add(node.id);
+    if (!NODE_TYPES.includes(node.type)) fail(`node "${node.id}" has an unknown type "${node.type}"`);
+    if (!isObject(node.position) || typeof node.position.x !== 'number' || typeof node.position.y !== 'number') {
+      fail(`node "${node.id}" needs a position with numeric x and y`);
+    }
+    if (!isObject(node.data) || !isText(node.data.label) || !isObject(node.data.config)) {
+      fail(`node "${node.id}" needs data with a label and a config object`);
+    } else if (node.type === 'genfeedAction' && !isText(node.data.config.actionId)) {
+      fail(`node "${node.id}" is an action and needs config.actionId`);
+    }
+  }
+  const edges = workflow.edges ?? [];
+  if (!Array.isArray(edges)) fail('edges must be an array');
+  else {
+    const edgeIds = new Set();
+    for (const edge of edges) {
+      if (!isObject(edge) || !isText(edge.id) || !isText(edge.source) || !isText(edge.target)) {
+        fail('every edge needs an id, a source and a target');
+        continue;
+      }
+      if (edgeIds.has(edge.id)) fail(`edge id "${edge.id}" is used twice`);
+      edgeIds.add(edge.id);
+      for (const end of [edge.source, edge.target]) {
+        if (!nodeIds.has(end)) fail(`edge "${edge.id}" points at the missing node "${end}"`);
+      }
+    }
+  }
 }
 
 const counts = {
   presets: checkPresets(),
   prompts: checkFlat('prompts', 'prompt.json', ['label', 'description', 'text']),
-  workflows: checkFlat('workflows', 'workflow.json', ['label']),
+  workflows: checkFlat('workflows', 'workflow.json', ['label'], checkWorkflow, ['workflow.schema.json']),
 };
 
 for (const entry of readdirSync(root)) {
