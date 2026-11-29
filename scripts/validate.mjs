@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const topFolders = ['presets', 'prompts', 'workflows', 'scripts'];
 const errors = [];
+const COVER_PREFIX = 'https://cdn.genfeed.ai/';
 
 const isFolder = (relative) => statSync(path.join(root, relative)).isDirectory();
 
@@ -46,6 +47,22 @@ function checkItem(folder, file, fields, keys) {
   return 1;
 }
 
+// The cover is the picture on the shop card. It must sit on the public CDN, unsigned.
+function checkCover(folder) {
+  const cover = readObject(`${folder}/preset.json`)?.cover;
+  if (typeof cover !== 'string') return;
+  let url;
+  try {
+    url = new URL(cover);
+  } catch {
+    errors.push(`${folder}: cover must be a URL`);
+    return;
+  }
+  if (!cover.startsWith(COVER_PREFIX) || url.search || url.hash || !/\.(webp|png|jpe?g)$/.test(url.pathname)) {
+    errors.push(`${folder}: cover must be an unsigned ${COVER_PREFIX} image address (.webp, .png or .jpg)`);
+  }
+}
+
 function checkPresets() {
   const groups = readObject('presets/catalog.json')?.groups ?? {};
   const keys = new Set();
@@ -61,7 +78,8 @@ function checkPresets() {
       if (!listed.includes(folder)) {
         errors.push(`presets/${group}/${folder}: has a folder but is not listed in catalog.json`);
       }
-      count += checkItem(`presets/${group}/${folder}`, 'preset.json', ['label', 'description'], keys);
+      count += checkItem(`presets/${group}/${folder}`, 'preset.json', ['label', 'description', 'cover'], keys);
+      checkCover(`presets/${group}/${folder}`);
     }
   }
   for (const folder of subfolders('presets')) {
