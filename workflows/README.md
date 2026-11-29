@@ -1,11 +1,20 @@
 # Workflows
 
-Workflows kept as data, one folder each: `workflows/<key>/workflow.json`. This folder may be empty.
+Workflows kept as data, one folder each: `workflows/<key>/workflow.json`. The format is [`workflow.schema.json`](workflow.schema.json); `node scripts/validate.mjs` enforces the same rules.
 
-The full workflow format and its schema are tracked in [genfeedai/genfeed.ai#11492](https://github.com/genfeedai/genfeed.ai/issues/11492). Until then the validator only checks that:
+| Field | Rule |
+| --- | --- |
+| `key` | Equals the folder name. It never changes. |
+| `label`, `description`, `category` | Non-empty strings |
+| `icon` | Optional icon name |
+| `inputVariables` | Optional. Each has a `key`, a `label`, a `type` (`text`, `number`, `select`, `image`, `video`, `audio` or `json`) and `required`; optional `description`, `defaultValue`, `validation` |
+| `nodes` | At least one. Each has a unique `id`, a `type` (`workflowInput`, `genfeedAction` or `reviewGate`), a numeric `position` and `data` with a `label` and a `config` object. An action node names its `config.actionId` |
+| `edges` | Optional. Each has a unique `id` and a `source` and `target` that are node ids; optional `sourceHandle` and `targetHandle` |
+| `schedule`, `timezone`, `isScheduleEnabled` | Optional cron schedule (UTC unless `timezone` says otherwise) |
+| `routine`, `version`, `changeSummary` | Optional metadata the app shows with the workflow |
 
-- `workflow.json` is a valid JSON object
-- `key` equals the folder name. It never changes.
-- `label` is a non-empty string
+Values are final: a model name or a prompt is written out, not looked up in code.
 
-Run `node scripts/validate.mjs` from the repository root before you open a pull request.
+The Genfeed app pins this folder at a commit and loads the pinned copy. If a pinned workflow names a node type or an action the running app does not know, the app refuses that workflow and keeps the version it already has.
+
+Code-owned system workflows (agent turns, Clipper, publishing, maintenance, the scheduled platform automations) are not catalog items and do not belong here.
