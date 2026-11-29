@@ -12,7 +12,7 @@ Skills are not kept here. They live in [genfeedai/skills](https://github.com/gen
 
 ## Presets
 
-Each preset is a folder, `presets/<group>/<key>/preset.json`, so a thumbnail or example can sit beside it later. Groups:
+Each preset is a folder, `presets/<group>/<key>/preset.json`, with a `cover`: the picture on its shop card, an image on `https://cdn.genfeed.ai/`. Groups:
 
 | Group | What it holds |
 | --- | --- |
