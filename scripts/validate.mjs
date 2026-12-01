@@ -48,8 +48,8 @@ function checkItem(folder, file, fields, keys) {
 }
 
 // The cover is the picture on the shop card. It must sit on the public CDN, unsigned.
-function checkCover(folder) {
-  const cover = readObject(`${folder}/preset.json`)?.cover;
+function checkCover(folder, file = 'preset.json') {
+  const cover = readObject(`${folder}/${file}`)?.cover;
   if (typeof cover !== 'string') return;
   let url;
   try {
@@ -104,6 +104,63 @@ function checkFlat(top, file, fields, extra, skip = []) {
     extra?.(`${top}/${name}`);
   }
   return count;
+}
+
+const MEDIA_TYPES = ['video', 'image', 'image-edit'];
+const EXAMPLE_MEDIA_TYPES = ['image', 'video'];
+const PROMPT_FIELDS = new Set(['key', 'label', 'description', 'text', 'cover', 'mediaType', 'examples']);
+
+function isCdnAddress(value, folder, name) {
+  try {
+    const url = new URL(value);
+    if (value.startsWith(COVER_PREFIX) && !url.search && !url.hash && /\.(webp|png|jpe?g|mp4|webm)$/.test(url.pathname)) return true;
+  } catch {
+    // Falls through to the error below.
+  }
+  errors.push(`${folder}: ${name} must be an unsigned ${COVER_PREFIX} address (.webp, .png, .jpg, .mp4 or .webm)`);
+  return false;
+}
+
+// A prompt may carry a cover, the kind of media it makes and real example runs of it.
+function checkPrompt(folder) {
+  const prompt = readObject(`${folder}/prompt.json`);
+  if (!prompt) return;
+  for (const field of Object.keys(prompt)) {
+    if (!PROMPT_FIELDS.has(field)) errors.push(`${folder}: unknown field "${field}"`);
+  }
+  if ('cover' in prompt) {
+    if (typeof prompt.cover === 'string') checkCover(folder, 'prompt.json');
+    else errors.push(`${folder}: cover must be a URL`);
+  }
+  if ('mediaType' in prompt && !MEDIA_TYPES.includes(prompt.mediaType)) {
+    errors.push(`${folder}: mediaType must be one of ${MEDIA_TYPES.join(', ')}`);
+  }
+  if (!('examples' in prompt)) return;
+  if (!Array.isArray(prompt.examples)) {
+    errors.push(`${folder}: examples must be an array`);
+    return;
+  }
+  for (const [index, example] of prompt.examples.entries()) {
+    const name = `examples[${index}]`;
+    if (!isObject(example)) {
+      errors.push(`${folder}: ${name} must be an object`);
+      continue;
+    }
+    for (const field of ['url', 'alt', 'aspectRatio']) {
+      if (!isText(example[field])) errors.push(`${folder}: ${name}.${field} must be a non-empty string`);
+    }
+    if (isText(example.url)) isCdnAddress(example.url, folder, `${name}.url`);
+    if (isText(example.aspectRatio) && !/^[1-9]\d*:[1-9]\d*$/.test(example.aspectRatio)) {
+      errors.push(`${folder}: ${name}.aspectRatio must look like 9:16`);
+    }
+    if (!EXAMPLE_MEDIA_TYPES.includes(example.mediaType)) {
+      errors.push(`${folder}: ${name}.mediaType must be image or video`);
+    }
+    if (example.mediaType === 'video') {
+      if (isText(example.posterUrl)) isCdnAddress(example.posterUrl, folder, `${name}.posterUrl`);
+      else errors.push(`${folder}: ${name} is a video and needs a posterUrl`);
+    }
+  }
 }
 
 const WORKFLOW_FIELDS = new Set([
@@ -195,7 +252,7 @@ function checkWorkflow(folder) {
 
 const counts = {
   presets: checkPresets(),
-  prompts: checkFlat('prompts', 'prompt.json', ['label', 'description', 'text']),
+  prompts: checkFlat('prompts', 'prompt.json', ['label', 'description', 'text'], checkPrompt),
   workflows: checkFlat('workflows', 'workflow.json', ['label'], checkWorkflow, ['workflow.schema.json']),
 };
 
