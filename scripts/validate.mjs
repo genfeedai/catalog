@@ -107,59 +107,68 @@ function checkFlat(top, file, fields, extra, skip = []) {
 }
 
 const MEDIA_TYPES = ['video', 'image', 'image-edit'];
-const EXAMPLE_MEDIA_TYPES = ['image', 'video'];
-const PROMPT_FIELDS = new Set(['key', 'label', 'description', 'text', 'cover', 'mediaType', 'examples']);
+const EXAMPLES_MAX = 3;
+const ALT_MAX = 160;
+const EXAMPLE_FIELDS = ['alt', 'aspectRatio', 'mediaType', 'posterUrl', 'sourceUrl', 'url'];
+const PROMPT_FIELDS = ['key', 'label', 'description', 'text', 'cover', 'mediaType', 'examples'];
 
-function isCdnAddress(value, folder, name) {
+const cdnProblem = (value) => {
   try {
     const url = new URL(value);
-    if (value.startsWith(COVER_PREFIX) && !url.search && !url.hash && /\.(webp|png|jpe?g|mp4|webm)$/.test(url.pathname)) return true;
+    if (value.startsWith(COVER_PREFIX) && !url.search && !url.hash) return undefined;
   } catch {
-    // Falls through to the error below.
+    // Falls through to the message below.
   }
-  errors.push(`${folder}: ${name} must be an unsigned ${COVER_PREFIX} address (.webp, .png, .jpg, .mp4 or .webm)`);
-  return false;
-}
+  return `must be an unsigned ${COVER_PREFIX} address`;
+};
 
-// A prompt may carry a cover, the kind of media it makes and real example runs of it.
+// A prompt may carry a cover, the kind of media it makes and up to three real runs of it.
+// The example rules are the ones the Genfeed app applies to a preset's examples.
 function checkPrompt(folder) {
   const prompt = readObject(`${folder}/prompt.json`);
   if (!prompt) return;
+  const fail = (message) => errors.push(`${folder}: ${message}`);
   for (const field of Object.keys(prompt)) {
-    if (!PROMPT_FIELDS.has(field)) errors.push(`${folder}: unknown field "${field}"`);
+    if (!PROMPT_FIELDS.includes(field)) fail(`unknown field "${field}"`);
   }
   if ('cover' in prompt) {
     if (typeof prompt.cover === 'string') checkCover(folder, 'prompt.json');
-    else errors.push(`${folder}: cover must be a URL`);
+    else fail('cover must be a URL');
   }
   if ('mediaType' in prompt && !MEDIA_TYPES.includes(prompt.mediaType)) {
-    errors.push(`${folder}: mediaType must be one of ${MEDIA_TYPES.join(', ')}`);
+    fail(`mediaType must be one of ${MEDIA_TYPES.join(', ')}`);
   }
   if (!('examples' in prompt)) return;
-  if (!Array.isArray(prompt.examples)) {
-    errors.push(`${folder}: examples must be an array`);
-    return;
-  }
+  if (!MEDIA_TYPES.includes(prompt.mediaType)) fail('examples need a mediaType on the prompt');
+  if (!Array.isArray(prompt.examples)) return fail('examples must be an array');
+  if (prompt.examples.length > EXAMPLES_MAX) return fail(`examples holds at most ${EXAMPLES_MAX} entries`);
+  const expected = prompt.mediaType === 'video' ? 'video' : 'image';
   for (const [index, example] of prompt.examples.entries()) {
     const name = `examples[${index}]`;
     if (!isObject(example)) {
-      errors.push(`${folder}: ${name} must be an object`);
+      fail(`${name} must be an object`);
       continue;
     }
-    for (const field of ['url', 'alt', 'aspectRatio']) {
-      if (!isText(example[field])) errors.push(`${folder}: ${name}.${field} must be a non-empty string`);
+    for (const field of Object.keys(example)) {
+      if (!EXAMPLE_FIELDS.includes(field)) fail(`${name}.${field} is not a known field`);
     }
-    if (isText(example.url)) isCdnAddress(example.url, folder, `${name}.url`);
-    if (isText(example.aspectRatio) && !/^[1-9]\d*:[1-9]\d*$/.test(example.aspectRatio)) {
-      errors.push(`${folder}: ${name}.aspectRatio must look like 9:16`);
+    if (example.mediaType !== expected) fail(`${name}.mediaType must be ${expected} on a prompt that makes ${prompt.mediaType}`);
+    if (!isText(example.alt) || example.alt.length > ALT_MAX || example.alt.includes('\n')) {
+      fail(`${name}.alt must be one line of up to ${ALT_MAX} characters`);
     }
-    if (!EXAMPLE_MEDIA_TYPES.includes(example.mediaType)) {
-      errors.push(`${folder}: ${name}.mediaType must be image or video`);
+    if (!isText(example.aspectRatio) || !/^[1-9]\d*:[1-9]\d*$/.test(example.aspectRatio)) {
+      fail(`${name}.aspectRatio must look like 9:16`);
     }
-    if (example.mediaType === 'video') {
-      if (isText(example.posterUrl)) isCdnAddress(example.posterUrl, folder, `${name}.posterUrl`);
-      else errors.push(`${folder}: ${name} is a video and needs a posterUrl`);
-    }
+    const urlProblem = cdnProblem(example.url);
+    if (urlProblem) fail(`${name}.url ${urlProblem}`);
+    if (expected === 'video') {
+      const posterProblem = cdnProblem(example.posterUrl);
+      if (posterProblem) fail(`${name}.posterUrl ${posterProblem}`);
+    } else if (example.posterUrl !== undefined) fail(`${name}.posterUrl belongs to a video example`);
+    if (prompt.mediaType === 'image-edit') {
+      const sourceProblem = cdnProblem(example.sourceUrl);
+      if (sourceProblem) fail(`${name}.sourceUrl ${sourceProblem}`);
+    } else if (example.sourceUrl !== undefined) fail(`${name}.sourceUrl belongs to a photo edit example`);
   }
 }
 
