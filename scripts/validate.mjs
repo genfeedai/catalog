@@ -48,8 +48,8 @@ function checkItem(folder, file, fields, keys) {
 }
 
 // The cover is the picture on the shop card. It must sit on the public CDN, unsigned.
-function checkCover(folder) {
-  const cover = readObject(`${folder}/preset.json`)?.cover;
+function checkCover(folder, file = 'preset.json') {
+  const cover = readObject(`${folder}/${file}`)?.cover;
   if (typeof cover !== 'string') return;
   let url;
   try {
@@ -104,6 +104,72 @@ function checkFlat(top, file, fields, extra, skip = []) {
     extra?.(`${top}/${name}`);
   }
   return count;
+}
+
+const MEDIA_TYPES = ['video', 'image', 'image-edit'];
+const EXAMPLES_MAX = 3;
+const ALT_MAX = 160;
+const EXAMPLE_FIELDS = ['alt', 'aspectRatio', 'mediaType', 'posterUrl', 'sourceUrl', 'url'];
+const PROMPT_FIELDS = ['key', 'label', 'description', 'text', 'cover', 'mediaType', 'examples'];
+
+const cdnProblem = (value) => {
+  try {
+    const url = new URL(value);
+    if (value.startsWith(COVER_PREFIX) && !url.search && !url.hash) return undefined;
+  } catch {
+    // Falls through to the message below.
+  }
+  return `must be an unsigned ${COVER_PREFIX} address`;
+};
+
+// A prompt may carry a cover, the kind of media it makes and up to three real runs of it.
+// The example rules are the ones the Genfeed app applies to a preset's examples.
+function checkPrompt(folder) {
+  const prompt = readObject(`${folder}/prompt.json`);
+  if (!prompt) return;
+  const fail = (message) => errors.push(`${folder}: ${message}`);
+  for (const field of Object.keys(prompt)) {
+    if (!PROMPT_FIELDS.includes(field)) fail(`unknown field "${field}"`);
+  }
+  if ('cover' in prompt) {
+    if (typeof prompt.cover === 'string') checkCover(folder, 'prompt.json');
+    else fail('cover must be a URL');
+  }
+  if ('mediaType' in prompt && !MEDIA_TYPES.includes(prompt.mediaType)) {
+    fail(`mediaType must be one of ${MEDIA_TYPES.join(', ')}`);
+  }
+  if (!('examples' in prompt)) return;
+  if (!MEDIA_TYPES.includes(prompt.mediaType)) fail('examples need a mediaType on the prompt');
+  if (!Array.isArray(prompt.examples)) return fail('examples must be an array');
+  if (prompt.examples.length > EXAMPLES_MAX) return fail(`examples holds at most ${EXAMPLES_MAX} entries`);
+  const expected = prompt.mediaType === 'video' ? 'video' : 'image';
+  for (const [index, example] of prompt.examples.entries()) {
+    const name = `examples[${index}]`;
+    if (!isObject(example)) {
+      fail(`${name} must be an object`);
+      continue;
+    }
+    for (const field of Object.keys(example)) {
+      if (!EXAMPLE_FIELDS.includes(field)) fail(`${name}.${field} is not a known field`);
+    }
+    if (example.mediaType !== expected) fail(`${name}.mediaType must be ${expected} on a prompt that makes ${prompt.mediaType}`);
+    if (!isText(example.alt) || example.alt.length > ALT_MAX || example.alt.includes('\n')) {
+      fail(`${name}.alt must be one line of up to ${ALT_MAX} characters`);
+    }
+    if (!isText(example.aspectRatio) || !/^[1-9]\d*:[1-9]\d*$/.test(example.aspectRatio)) {
+      fail(`${name}.aspectRatio must look like 9:16`);
+    }
+    const urlProblem = cdnProblem(example.url);
+    if (urlProblem) fail(`${name}.url ${urlProblem}`);
+    if (expected === 'video') {
+      const posterProblem = cdnProblem(example.posterUrl);
+      if (posterProblem) fail(`${name}.posterUrl ${posterProblem}`);
+    } else if (example.posterUrl !== undefined) fail(`${name}.posterUrl belongs to a video example`);
+    if (prompt.mediaType === 'image-edit') {
+      const sourceProblem = cdnProblem(example.sourceUrl);
+      if (sourceProblem) fail(`${name}.sourceUrl ${sourceProblem}`);
+    } else if (example.sourceUrl !== undefined) fail(`${name}.sourceUrl belongs to a photo edit example`);
+  }
 }
 
 const WORKFLOW_FIELDS = new Set([
@@ -195,7 +261,7 @@ function checkWorkflow(folder) {
 
 const counts = {
   presets: checkPresets(),
-  prompts: checkFlat('prompts', 'prompt.json', ['label', 'description', 'text']),
+  prompts: checkFlat('prompts', 'prompt.json', ['label', 'description', 'text'], checkPrompt),
   workflows: checkFlat('workflows', 'workflow.json', ['label'], checkWorkflow, ['workflow.schema.json']),
 };
 
