@@ -85,7 +85,7 @@
         "config": {
           "actionId": "videoGen",
           "parameters": {
-            "model": "bytedance/seedance-2.5",
+            "model": "fal/google/gemini-omni-flash",
             "duration": 15,
             "width": 1080,
             "height": 1920,
