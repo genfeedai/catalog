@@ -1,0 +1,827 @@
+{
+  "key": "cinematic-sports-reel",
+  "label": "Cinematic Sports Reel",
+  "category": "generation",
+  "icon": "video",
+  "description": "Turn one reference photo of a person (and a photo of their gear) into a set of cinematic keyframes for a sport at a location: hero wide, overhead high angle, ball follow, impact close-up and worm-eye, then two camera-swap clips stitched into a vertical reel.",
+  "inputVariables": [
+    {
+      "key": "referencePhoto",
+      "label": "Reference photo",
+      "type": "image",
+      "required": true,
+      "description": "A clear photo of the person. Use a person you own or have consent for."
+    },
+    {
+      "key": "equipmentPhoto",
+      "label": "Equipment photo",
+      "type": "image",
+      "required": false,
+      "description": "Optional. A product photo of the racket, board, bike or other gear, so it is drawn exactly."
+    },
+    {
+      "key": "sport",
+      "label": "Sport",
+      "type": "text",
+      "required": true,
+      "description": "For example padel, tennis, surfing."
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "type": "text",
+      "required": true,
+      "description": "Where it is shot, for example a glass-walled padel court beside limestone buildings."
+    },
+    {
+      "key": "lookNotes",
+      "label": "Look",
+      "type": "text",
+      "required": false,
+      "description": "Light and mood.",
+      "defaultValue": "Warm golden-hour light, cinematic colour, believable and not over-processed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "workflow-input-referencePhoto",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "Reference photo",
+        "config": {
+          "inputName": "referencePhoto",
+          "inputType": "image",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "workflow-input-equipmentPhoto",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "label": "Equipment photo",
+        "config": {
+          "inputName": "equipmentPhoto",
+          "inputType": "image",
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "workflow-input-sport",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "data": {
+        "label": "Sport",
+        "config": {
+          "inputName": "sport",
+          "inputType": "text",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "workflow-input-location",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "data": {
+        "label": "Location",
+        "config": {
+          "inputName": "location",
+          "inputType": "text",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "workflow-input-lookNotes",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 640
+      },
+      "data": {
+        "label": "Look",
+        "config": {
+          "inputName": "lookNotes",
+          "inputType": "text",
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "prompt-hero-wide",
+      "type": "genfeedAction",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "data": {
+        "label": "Hero Wide Prompt",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "Cinematic wide establishing shot of the person playing {{sport}} at {{location}}, mid-action, medium-small in frame so the whole venue reads. {{lookNotes}}. Long shadows, deep focus, crisp edges, a real sense of place. Vertical 4:5. Use the first reference image as the exclusive identity reference and keep the person's face, head shape, skin tone, build and proportions exactly. If an equipment photo is given, the equipment must match it exactly: same shape, colours, pattern and branding, one piece only, held with a normal grip. Correct anatomy: five fingers per hand, no extra or fused limbs. Sharp focus on the subject. No other logos, no captions, no watermark, no on-screen text.",
+            "variables": {}
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "image-hero-wide",
+      "type": "genfeedAction",
+      "position": {
+        "x": 640,
+        "y": 0
+      },
+      "data": {
+        "label": "Hero Wide Keyframe",
+        "config": {
+          "actionId": "imageGen",
+          "parameters": {
+            "model": "black-forest-labs/flux-2-pro",
+            "negativePrompt": "extra fingers, fused fingers, extra limbs, duplicate equipment, garbled text, invented logos, watermark, captions, plastic skin, distorted anatomy, soft focus on the subject",
+            "style": "cinematic sports photograph, believable, sharp subject"
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "output-hero-wide",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 0
+      },
+      "data": {
+        "label": "Hero Wide Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "hero_wide"
+          }
+        }
+      }
+    },
+    {
+      "id": "prompt-overhead-highangle",
+      "type": "genfeedAction",
+      "position": {
+        "x": 320,
+        "y": 200
+      },
+      "data": {
+        "label": "Overhead High Angle Prompt",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "High-angle overhead shot of the person playing {{sport}} at {{location}}. The camera is about 3 metres above and slightly in front, tilted down roughly 55 to 60 degrees, very wide lens (about 14 to 16 mm look) with mild perspective stretch at the edges. The person looks up into the lens mid-shout of effort, one arm and the equipment reaching up towards the camera so the arm foreshortens into the top-right corner. The ball is large and softly out of focus in the lower-left foreground. A long hard shadow stretches across the ground below them. {{lookNotes}}. Face sharp and clearly them. Vertical 4:5. Use the first reference image as the exclusive identity reference and keep the person's face, head shape, skin tone, build and proportions exactly. If an equipment photo is given, the equipment must match it exactly: same shape, colours, pattern and branding, one piece only, held with a normal grip. Correct anatomy: five fingers per hand, no extra or fused limbs. Sharp focus on the subject. No other logos, no captions, no watermark, no on-screen text.",
+            "variables": {}
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "image-overhead-highangle",
+      "type": "genfeedAction",
+      "position": {
+        "x": 640,
+        "y": 200
+      },
+      "data": {
+        "label": "Overhead High Angle Keyframe",
+        "config": {
+          "actionId": "imageGen",
+          "parameters": {
+            "model": "black-forest-labs/flux-2-pro",
+            "negativePrompt": "extra fingers, fused fingers, extra limbs, duplicate equipment, garbled text, invented logos, watermark, captions, plastic skin, distorted anatomy, soft focus on the subject",
+            "style": "cinematic sports photograph, believable, sharp subject"
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "output-overhead-highangle",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 200
+      },
+      "data": {
+        "label": "Overhead High Angle Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "overhead_highangle"
+          }
+        }
+      }
+    },
+    {
+      "id": "prompt-ball-follow",
+      "type": "genfeedAction",
+      "position": {
+        "x": 320,
+        "y": 400
+      },
+      "data": {
+        "label": "Ball Follow Prompt",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "Camera right behind the ball in flight during a {{sport}} rally at {{location}}: the ball sharp in the lower foreground, the person far ahead in the middle of their swing, the venue stretching beyond. {{lookNotes}}. Strong depth, a sense of speed. Vertical 4:5. Use the first reference image as the exclusive identity reference and keep the person's face, head shape, skin tone, build and proportions exactly. If an equipment photo is given, the equipment must match it exactly: same shape, colours, pattern and branding, one piece only, held with a normal grip. Correct anatomy: five fingers per hand, no extra or fused limbs. Sharp focus on the subject. No other logos, no captions, no watermark, no on-screen text.",
+            "variables": {}
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "image-ball-follow",
+      "type": "genfeedAction",
+      "position": {
+        "x": 640,
+        "y": 400
+      },
+      "data": {
+        "label": "Ball Follow Keyframe",
+        "config": {
+          "actionId": "imageGen",
+          "parameters": {
+            "model": "black-forest-labs/flux-2-pro",
+            "negativePrompt": "extra fingers, fused fingers, extra limbs, duplicate equipment, garbled text, invented logos, watermark, captions, plastic skin, distorted anatomy, soft focus on the subject",
+            "style": "cinematic sports photograph, believable, sharp subject"
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "output-ball-follow",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 400
+      },
+      "data": {
+        "label": "Ball Follow Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "ball_follow"
+          }
+        }
+      }
+    },
+    {
+      "id": "prompt-impact-closeup",
+      "type": "genfeedAction",
+      "position": {
+        "x": 320,
+        "y": 600
+      },
+      "data": {
+        "label": "Impact Close-up Prompt",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "Impact close-up in {{sport}} at {{location}}: the ball squashed against the equipment at the moment of contact, the person's face sharp and intent just behind it, sun flare at the edge of the frame. {{lookNotes}}. Vertical 4:5. Use the first reference image as the exclusive identity reference and keep the person's face, head shape, skin tone, build and proportions exactly. If an equipment photo is given, the equipment must match it exactly: same shape, colours, pattern and branding, one piece only, held with a normal grip. Correct anatomy: five fingers per hand, no extra or fused limbs. Sharp focus on the subject. No other logos, no captions, no watermark, no on-screen text.",
+            "variables": {}
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "image-impact-closeup",
+      "type": "genfeedAction",
+      "position": {
+        "x": 640,
+        "y": 600
+      },
+      "data": {
+        "label": "Impact Close-up Keyframe",
+        "config": {
+          "actionId": "imageGen",
+          "parameters": {
+            "model": "black-forest-labs/flux-2-pro",
+            "negativePrompt": "extra fingers, fused fingers, extra limbs, duplicate equipment, garbled text, invented logos, watermark, captions, plastic skin, distorted anatomy, soft focus on the subject",
+            "style": "cinematic sports photograph, believable, sharp subject"
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "output-impact-closeup",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 600
+      },
+      "data": {
+        "label": "Impact Close-up Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "impact_closeup"
+          }
+        }
+      }
+    },
+    {
+      "id": "prompt-worm-eye",
+      "type": "genfeedAction",
+      "position": {
+        "x": 320,
+        "y": 800
+      },
+      "data": {
+        "label": "Worm-eye Prompt",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "Worm-eye shot in {{sport}} at {{location}}: the camera sits almost on the ground with a wide lens looking up. The ball is in the lower foreground, the equipment coming down towards it from above, the person's shoe and leg in frame, the venue and sky behind. {{lookNotes}}. One ball only. Vertical 4:5. Use the first reference image as the exclusive identity reference and keep the person's face, head shape, skin tone, build and proportions exactly. If an equipment photo is given, the equipment must match it exactly: same shape, colours, pattern and branding, one piece only, held with a normal grip. Correct anatomy: five fingers per hand, no extra or fused limbs. Sharp focus on the subject. No other logos, no captions, no watermark, no on-screen text.",
+            "variables": {}
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "image-worm-eye",
+      "type": "genfeedAction",
+      "position": {
+        "x": 640,
+        "y": 800
+      },
+      "data": {
+        "label": "Worm-eye Keyframe",
+        "config": {
+          "actionId": "imageGen",
+          "parameters": {
+            "model": "black-forest-labs/flux-2-pro",
+            "negativePrompt": "extra fingers, fused fingers, extra limbs, duplicate equipment, garbled text, invented logos, watermark, captions, plastic skin, distorted anatomy, soft focus on the subject",
+            "style": "cinematic sports photograph, believable, sharp subject"
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "output-worm-eye",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 800
+      },
+      "data": {
+        "label": "Worm-eye Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "worm_eye"
+          }
+        }
+      }
+    },
+    {
+      "id": "swap-overhead-to-worm",
+      "type": "genfeedAction",
+      "position": {
+        "x": 960,
+        "y": 1100
+      },
+      "data": {
+        "label": "Overhead to Worm-eye",
+        "config": {
+          "actionId": "videoGen",
+          "parameters": {
+            "model": "kwaivgi/kling-v3-video",
+            "duration": 5,
+            "width": 1080,
+            "height": 1920,
+            "aspect_ratio": "9:16",
+            "prompt": "The camera whips from a high overhead view of the person mid-swing down to a worm-eye view on the ground looking up at the ball and equipment, with a liquid wave warp in the move. The same person, the same swing, the same light. Smooth, fast, cinematic."
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "swap-follow-to-impact",
+      "type": "genfeedAction",
+      "position": {
+        "x": 960,
+        "y": 1300
+      },
+      "data": {
+        "label": "Ball Follow to Impact",
+        "config": {
+          "actionId": "videoGen",
+          "parameters": {
+            "model": "kwaivgi/kling-v3-video",
+            "duration": 5,
+            "width": 1080,
+            "height": 1920,
+            "aspect_ratio": "9:16",
+            "prompt": "The camera rides the ball in flight towards the person and arrives at the moment of impact, ending on the ball squashed against the equipment with the face sharp behind it. The same person, the same light, one continuous move with a slight wave warp at the end."
+          }
+        },
+        "inputVariableKeys": []
+      }
+    },
+    {
+      "id": "stitch-reel",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 1200
+      },
+      "data": {
+        "label": "Assemble Reel",
+        "config": {
+          "actionId": "videoStitch",
+          "parameters": {
+            "transitionType": "cut",
+            "transitionDuration": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "review-reel",
+      "type": "reviewGate",
+      "position": {
+        "x": 1540,
+        "y": 1200
+      },
+      "data": {
+        "label": "Review Reel",
+        "config": {
+          "autoApproveIfNoResponse": false,
+          "notifyChannels": [
+            "task-inbox"
+          ],
+          "requireApproval": true,
+          "reviewState": "pending_approval",
+          "timeoutHours": 24
+        }
+      }
+    },
+    {
+      "id": "output-reel",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1820,
+        "y": 1200
+      },
+      "data": {
+        "label": "Reel Output",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "reel"
+          }
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-workflow-input-sport-prompt-hero-wide-sport",
+      "source": "workflow-input-sport",
+      "sourceHandle": "value",
+      "target": "prompt-hero-wide",
+      "targetHandle": "sport"
+    },
+    {
+      "id": "edge-workflow-input-location-prompt-hero-wide-location",
+      "source": "workflow-input-location",
+      "sourceHandle": "value",
+      "target": "prompt-hero-wide",
+      "targetHandle": "location"
+    },
+    {
+      "id": "edge-workflow-input-lookNotes-prompt-hero-wide-lookNotes",
+      "source": "workflow-input-lookNotes",
+      "sourceHandle": "value",
+      "target": "prompt-hero-wide",
+      "targetHandle": "lookNotes"
+    },
+    {
+      "id": "edge-prompt-hero-wide-image-hero-wide-prompt",
+      "source": "prompt-hero-wide",
+      "sourceHandle": "prompt",
+      "target": "image-hero-wide",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-image-hero-wide-faceImage",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "image-hero-wide",
+      "targetHandle": "faceImage"
+    },
+    {
+      "id": "edge-workflow-input-equipmentPhoto-image-hero-wide-references",
+      "source": "workflow-input-equipmentPhoto",
+      "sourceHandle": "value",
+      "target": "image-hero-wide",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-hero-wide-output-hero-wide-value",
+      "source": "image-hero-wide",
+      "sourceHandle": "image",
+      "target": "output-hero-wide",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-workflow-input-sport-prompt-overhead-highangle-sport",
+      "source": "workflow-input-sport",
+      "sourceHandle": "value",
+      "target": "prompt-overhead-highangle",
+      "targetHandle": "sport"
+    },
+    {
+      "id": "edge-workflow-input-location-prompt-overhead-highangle-location",
+      "source": "workflow-input-location",
+      "sourceHandle": "value",
+      "target": "prompt-overhead-highangle",
+      "targetHandle": "location"
+    },
+    {
+      "id": "edge-workflow-input-lookNotes-prompt-overhead-highangle-lookNotes",
+      "source": "workflow-input-lookNotes",
+      "sourceHandle": "value",
+      "target": "prompt-overhead-highangle",
+      "targetHandle": "lookNotes"
+    },
+    {
+      "id": "edge-prompt-overhead-highangle-image-overhead-highangle-prompt",
+      "source": "prompt-overhead-highangle",
+      "sourceHandle": "prompt",
+      "target": "image-overhead-highangle",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-image-overhead-highangle-faceImage",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "image-overhead-highangle",
+      "targetHandle": "faceImage"
+    },
+    {
+      "id": "edge-workflow-input-equipmentPhoto-image-overhead-highangle-references",
+      "source": "workflow-input-equipmentPhoto",
+      "sourceHandle": "value",
+      "target": "image-overhead-highangle",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-overhead-highangle-output-overhead-highangle-value",
+      "source": "image-overhead-highangle",
+      "sourceHandle": "image",
+      "target": "output-overhead-highangle",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-workflow-input-sport-prompt-ball-follow-sport",
+      "source": "workflow-input-sport",
+      "sourceHandle": "value",
+      "target": "prompt-ball-follow",
+      "targetHandle": "sport"
+    },
+    {
+      "id": "edge-workflow-input-location-prompt-ball-follow-location",
+      "source": "workflow-input-location",
+      "sourceHandle": "value",
+      "target": "prompt-ball-follow",
+      "targetHandle": "location"
+    },
+    {
+      "id": "edge-workflow-input-lookNotes-prompt-ball-follow-lookNotes",
+      "source": "workflow-input-lookNotes",
+      "sourceHandle": "value",
+      "target": "prompt-ball-follow",
+      "targetHandle": "lookNotes"
+    },
+    {
+      "id": "edge-prompt-ball-follow-image-ball-follow-prompt",
+      "source": "prompt-ball-follow",
+      "sourceHandle": "prompt",
+      "target": "image-ball-follow",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-image-ball-follow-faceImage",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "image-ball-follow",
+      "targetHandle": "faceImage"
+    },
+    {
+      "id": "edge-workflow-input-equipmentPhoto-image-ball-follow-references",
+      "source": "workflow-input-equipmentPhoto",
+      "sourceHandle": "value",
+      "target": "image-ball-follow",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-ball-follow-output-ball-follow-value",
+      "source": "image-ball-follow",
+      "sourceHandle": "image",
+      "target": "output-ball-follow",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-workflow-input-sport-prompt-impact-closeup-sport",
+      "source": "workflow-input-sport",
+      "sourceHandle": "value",
+      "target": "prompt-impact-closeup",
+      "targetHandle": "sport"
+    },
+    {
+      "id": "edge-workflow-input-location-prompt-impact-closeup-location",
+      "source": "workflow-input-location",
+      "sourceHandle": "value",
+      "target": "prompt-impact-closeup",
+      "targetHandle": "location"
+    },
+    {
+      "id": "edge-workflow-input-lookNotes-prompt-impact-closeup-lookNotes",
+      "source": "workflow-input-lookNotes",
+      "sourceHandle": "value",
+      "target": "prompt-impact-closeup",
+      "targetHandle": "lookNotes"
+    },
+    {
+      "id": "edge-prompt-impact-closeup-image-impact-closeup-prompt",
+      "source": "prompt-impact-closeup",
+      "sourceHandle": "prompt",
+      "target": "image-impact-closeup",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-image-impact-closeup-faceImage",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "image-impact-closeup",
+      "targetHandle": "faceImage"
+    },
+    {
+      "id": "edge-workflow-input-equipmentPhoto-image-impact-closeup-references",
+      "source": "workflow-input-equipmentPhoto",
+      "sourceHandle": "value",
+      "target": "image-impact-closeup",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-impact-closeup-output-impact-closeup-value",
+      "source": "image-impact-closeup",
+      "sourceHandle": "image",
+      "target": "output-impact-closeup",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-workflow-input-sport-prompt-worm-eye-sport",
+      "source": "workflow-input-sport",
+      "sourceHandle": "value",
+      "target": "prompt-worm-eye",
+      "targetHandle": "sport"
+    },
+    {
+      "id": "edge-workflow-input-location-prompt-worm-eye-location",
+      "source": "workflow-input-location",
+      "sourceHandle": "value",
+      "target": "prompt-worm-eye",
+      "targetHandle": "location"
+    },
+    {
+      "id": "edge-workflow-input-lookNotes-prompt-worm-eye-lookNotes",
+      "source": "workflow-input-lookNotes",
+      "sourceHandle": "value",
+      "target": "prompt-worm-eye",
+      "targetHandle": "lookNotes"
+    },
+    {
+      "id": "edge-prompt-worm-eye-image-worm-eye-prompt",
+      "source": "prompt-worm-eye",
+      "sourceHandle": "prompt",
+      "target": "image-worm-eye",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-image-worm-eye-faceImage",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "image-worm-eye",
+      "targetHandle": "faceImage"
+    },
+    {
+      "id": "edge-workflow-input-equipmentPhoto-image-worm-eye-references",
+      "source": "workflow-input-equipmentPhoto",
+      "sourceHandle": "value",
+      "target": "image-worm-eye",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-worm-eye-output-worm-eye-value",
+      "source": "image-worm-eye",
+      "sourceHandle": "image",
+      "target": "output-worm-eye",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-image-overhead-highangle-swap-overhead-to-worm-image",
+      "source": "image-overhead-highangle",
+      "sourceHandle": "image",
+      "target": "swap-overhead-to-worm",
+      "targetHandle": "image"
+    },
+    {
+      "id": "edge-image-worm-eye-swap-overhead-to-worm-lastFrame",
+      "source": "image-worm-eye",
+      "sourceHandle": "image",
+      "target": "swap-overhead-to-worm",
+      "targetHandle": "lastFrame"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-swap-overhead-to-worm-references",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "swap-overhead-to-worm",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-image-ball-follow-swap-follow-to-impact-image",
+      "source": "image-ball-follow",
+      "sourceHandle": "image",
+      "target": "swap-follow-to-impact",
+      "targetHandle": "image"
+    },
+    {
+      "id": "edge-image-impact-closeup-swap-follow-to-impact-lastFrame",
+      "source": "image-impact-closeup",
+      "sourceHandle": "image",
+      "target": "swap-follow-to-impact",
+      "targetHandle": "lastFrame"
+    },
+    {
+      "id": "edge-workflow-input-referencePhoto-swap-follow-to-impact-references",
+      "source": "workflow-input-referencePhoto",
+      "sourceHandle": "value",
+      "target": "swap-follow-to-impact",
+      "targetHandle": "references"
+    },
+    {
+      "id": "edge-swap-overhead-to-worm-stitch-reel-videos",
+      "source": "swap-overhead-to-worm",
+      "sourceHandle": "videoUrl",
+      "target": "stitch-reel",
+      "targetHandle": "videos"
+    },
+    {
+      "id": "edge-swap-follow-to-impact-stitch-reel-videos",
+      "source": "swap-follow-to-impact",
+      "sourceHandle": "videoUrl",
+      "target": "stitch-reel",
+      "targetHandle": "videos"
+    },
+    {
+      "id": "edge-stitch-reel-review-reel-video",
+      "source": "stitch-reel",
+      "sourceHandle": "videoUrl",
+      "target": "review-reel",
+      "targetHandle": "video"
+    },
+    {
+      "id": "edge-review-reel-output-reel-value",
+      "source": "review-reel",
+      "sourceHandle": "video",
+      "target": "output-reel",
+      "targetHandle": "value"
+    }
+  ],
+  "version": 1,
+  "changeSummary": "First version: five keyframes, two angle-swap clips, one reviewed reel."
+}
