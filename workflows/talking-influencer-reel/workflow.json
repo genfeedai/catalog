@@ -89,7 +89,7 @@
             "duration": 15,
             "width": 1080,
             "height": 1920,
-            "aspect_ratio": "9:16",
+            "aspectRatio": "9:16",
             "resolution": "720p",
             "generate_audio": true
           }

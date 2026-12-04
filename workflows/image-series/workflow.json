@@ -2,11 +2,11 @@
   "key": "image-series",
   "label": "Image Series",
   "category": "generation",
-  "description": "Generate a series of related images from a concept prompt using LLM expansion",
+  "description": "Generate three related images from one concept, each with its own expanded prompt",
   "icon": "image",
   "inputVariables": [
     {
-      "key": "prompt-1",
+      "key": "concept",
       "label": "Concept",
       "type": "text",
       "required": false,
@@ -15,196 +15,317 @@
   ],
   "nodes": [
     {
-      "data": {
-        "config": {
-          "defaultValue": "Create 3 variations of a futuristic city at sunset. Each should show different architectural styles but maintain a cohesive color palette.",
-          "inputName": "prompt-1",
-          "inputType": "text",
-          "required": false
-        },
-        "label": "Concept"
-      },
-      "id": "prompt-1",
+      "id": "workflow-input-concept",
+      "type": "workflowInput",
       "position": {
-        "x": 50,
-        "y": 200
+        "x": 0,
+        "y": 150
       },
-      "type": "workflowInput"
+      "data": {
+        "label": "Concept",
+        "config": {
+          "inputName": "concept",
+          "inputType": "text",
+          "required": false,
+          "defaultValue": "Create 3 variations of a futuristic city at sunset. Each should show different architectural styles but maintain a cohesive color palette."
+        }
+      }
     },
     {
+      "id": "scene-1-brief",
+      "type": "genfeedAction",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
       "data": {
+        "label": "Scene 1 Brief",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "You are a creative prompt engineer. The concept is: {{concept}}. Write one detailed, specific image generation prompt for image 1 of 3 in a related series: keep the subject and color palette consistent, and change the composition and setting. Reply with the prompt only.",
+            "variables": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-1-prompt",
+      "type": "genfeedAction",
+      "position": {
+        "x": 620,
+        "y": 0
+      },
+      "data": {
+        "label": "Scene 1 Prompt",
         "config": {
           "actionId": "llm",
           "parameters": {
-            "inputPrompt": null,
-            "jobId": null,
-            "label": "Prompt Expander",
-            "maxTokens": 1024,
-            "outputText": null,
-            "status": "idle",
-            "systemPrompt": "You are a creative prompt engineer. Take the user's concept and expand it into 3 detailed, specific image generation prompts. Format each prompt on a new line starting with '1.', '2.', '3.'",
-            "temperature": 0.8,
-            "topP": 0.9
+            "maxTokens": 512,
+            "temperature": 0.8
           }
-        },
-        "label": "Prompt Expander"
-      },
-      "id": "llm-1",
-      "position": {
-        "x": 350,
-        "y": 200
-      },
-      "type": "genfeedAction"
+        }
+      }
     },
     {
+      "id": "scene-1-image",
+      "type": "genfeedAction",
+      "position": {
+        "x": 940,
+        "y": 0
+      },
       "data": {
+        "label": "Scene 1 Image",
         "config": {
           "actionId": "imageGen",
           "parameters": {
-            "aspectRatio": "16:9",
-            "inputImages": [],
-            "inputPrompt": null,
-            "jobId": null,
-            "label": "Image 1",
-            "model": "nano-banana-pro",
-            "outputFormat": "jpg",
-            "outputImage": null,
-            "resolution": "2K",
-            "status": "idle"
+            "model": "nano-banana-pro"
           }
-        },
-        "label": "Image 1"
-      },
-      "id": "imageGen-1",
-      "position": {
-        "x": 700,
-        "y": 50
-      },
-      "type": "genfeedAction"
+        }
+      }
     },
     {
+      "id": "scene-2-brief",
+      "type": "genfeedAction",
+      "position": {
+        "x": 300,
+        "y": 150
+      },
       "data": {
+        "label": "Scene 2 Brief",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "You are a creative prompt engineer. The concept is: {{concept}}. Write one detailed, specific image generation prompt for image 2 of 3 in a related series: keep the subject and color palette consistent, and change the composition and setting. Reply with the prompt only.",
+            "variables": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-2-prompt",
+      "type": "genfeedAction",
+      "position": {
+        "x": 620,
+        "y": 150
+      },
+      "data": {
+        "label": "Scene 2 Prompt",
+        "config": {
+          "actionId": "llm",
+          "parameters": {
+            "maxTokens": 512,
+            "temperature": 0.8
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-2-image",
+      "type": "genfeedAction",
+      "position": {
+        "x": 940,
+        "y": 150
+      },
+      "data": {
+        "label": "Scene 2 Image",
         "config": {
           "actionId": "imageGen",
           "parameters": {
-            "aspectRatio": "16:9",
-            "inputImages": [],
-            "inputPrompt": null,
-            "jobId": null,
-            "label": "Image 2",
-            "model": "nano-banana-pro",
-            "outputFormat": "jpg",
-            "outputImage": null,
-            "resolution": "2K",
-            "status": "idle"
+            "model": "nano-banana-pro"
           }
-        },
-        "label": "Image 2"
-      },
-      "id": "imageGen-2",
-      "position": {
-        "x": 700,
-        "y": 250
-      },
-      "type": "genfeedAction"
+        }
+      }
     },
     {
+      "id": "scene-3-brief",
+      "type": "genfeedAction",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
       "data": {
+        "label": "Scene 3 Brief",
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "You are a creative prompt engineer. The concept is: {{concept}}. Write one detailed, specific image generation prompt for image 3 of 3 in a related series: keep the subject and color palette consistent, and change the composition and setting. Reply with the prompt only.",
+            "variables": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-3-prompt",
+      "type": "genfeedAction",
+      "position": {
+        "x": 620,
+        "y": 300
+      },
+      "data": {
+        "label": "Scene 3 Prompt",
+        "config": {
+          "actionId": "llm",
+          "parameters": {
+            "maxTokens": 512,
+            "temperature": 0.8
+          }
+        }
+      }
+    },
+    {
+      "id": "scene-3-image",
+      "type": "genfeedAction",
+      "position": {
+        "x": 940,
+        "y": 300
+      },
+      "data": {
+        "label": "Scene 3 Image",
         "config": {
           "actionId": "imageGen",
           "parameters": {
-            "aspectRatio": "16:9",
-            "inputImages": [],
-            "inputPrompt": null,
-            "jobId": null,
-            "label": "Image 3",
-            "model": "nano-banana-pro",
-            "outputFormat": "jpg",
-            "outputImage": null,
-            "resolution": "2K",
-            "status": "idle"
+            "model": "nano-banana-pro"
           }
-        },
-        "label": "Image 3"
-      },
-      "id": "imageGen-3",
-      "position": {
-        "x": 700,
-        "y": 450
-      },
-      "type": "genfeedAction"
+        }
+      }
     },
     {
+      "id": "output-image-1",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 0
+      },
       "data": {
+        "label": "Image 1",
         "config": {
           "actionId": "workflow.collect-output",
           "parameters": {
-            "inputMedia": null,
-            "inputType": null,
-            "label": "Final Output",
-            "outputName": "image-series",
-            "status": "idle"
+            "outputName": "image1"
           }
-        },
-        "label": "Final Output"
-      },
-      "id": "output-1",
+        }
+      }
+    },
+    {
+      "id": "output-image-2",
+      "type": "genfeedAction",
       "position": {
-        "x": 1050,
-        "y": 250
+        "x": 1260,
+        "y": 150
       },
-      "type": "genfeedAction"
+      "data": {
+        "label": "Image 2",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "image2"
+          }
+        }
+      }
+    },
+    {
+      "id": "output-image-3",
+      "type": "genfeedAction",
+      "position": {
+        "x": 1260,
+        "y": 300
+      },
+      "data": {
+        "label": "Image 3",
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "image3"
+          }
+        }
+      }
     }
   ],
   "edges": [
     {
-      "id": "e1",
-      "source": "prompt-1",
-      "sourceHandle": "text",
-      "target": "llm-1",
+      "id": "edge-concept-scene-1",
+      "source": "workflow-input-concept",
+      "target": "scene-1-brief",
+      "sourceHandle": "value",
+      "targetHandle": "concept"
+    },
+    {
+      "id": "edge-brief-scene-1",
+      "source": "scene-1-brief",
+      "target": "scene-1-prompt",
+      "sourceHandle": "prompt",
       "targetHandle": "prompt"
     },
     {
-      "id": "e2",
-      "source": "llm-1",
+      "id": "edge-prompt-scene-1",
+      "source": "scene-1-prompt",
+      "target": "scene-1-image",
       "sourceHandle": "text",
-      "target": "imageGen-1",
       "targetHandle": "prompt"
     },
     {
-      "id": "e3",
-      "source": "llm-1",
-      "sourceHandle": "text",
-      "target": "imageGen-2",
+      "id": "edge-concept-scene-2",
+      "source": "workflow-input-concept",
+      "target": "scene-2-brief",
+      "sourceHandle": "value",
+      "targetHandle": "concept"
+    },
+    {
+      "id": "edge-brief-scene-2",
+      "source": "scene-2-brief",
+      "target": "scene-2-prompt",
+      "sourceHandle": "prompt",
       "targetHandle": "prompt"
     },
     {
-      "id": "e4",
-      "source": "llm-1",
+      "id": "edge-prompt-scene-2",
+      "source": "scene-2-prompt",
+      "target": "scene-2-image",
       "sourceHandle": "text",
-      "target": "imageGen-3",
       "targetHandle": "prompt"
     },
     {
-      "id": "e5",
-      "source": "imageGen-1",
-      "sourceHandle": "image",
-      "target": "output-1",
-      "targetHandle": "media"
+      "id": "edge-concept-scene-3",
+      "source": "workflow-input-concept",
+      "target": "scene-3-brief",
+      "sourceHandle": "value",
+      "targetHandle": "concept"
     },
     {
-      "id": "e6",
-      "source": "imageGen-2",
-      "sourceHandle": "image",
-      "target": "output-1",
-      "targetHandle": "media"
+      "id": "edge-brief-scene-3",
+      "source": "scene-3-brief",
+      "target": "scene-3-prompt",
+      "sourceHandle": "prompt",
+      "targetHandle": "prompt"
     },
     {
-      "id": "e7",
-      "source": "imageGen-3",
-      "sourceHandle": "image",
-      "target": "output-1",
-      "targetHandle": "media"
+      "id": "edge-prompt-scene-3",
+      "source": "scene-3-prompt",
+      "target": "scene-3-image",
+      "sourceHandle": "text",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-output-1",
+      "source": "scene-1-image",
+      "target": "output-image-1",
+      "sourceHandle": "imageUrl",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-output-2",
+      "source": "scene-2-image",
+      "target": "output-image-2",
+      "sourceHandle": "imageUrl",
+      "targetHandle": "value"
+    },
+    {
+      "id": "edge-output-3",
+      "source": "scene-3-image",
+      "target": "output-image-3",
+      "sourceHandle": "imageUrl",
+      "targetHandle": "value"
     }
   ]
 }
