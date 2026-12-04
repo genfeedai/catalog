@@ -6,13 +6,13 @@
   "icon": "video",
   "inputVariables": [
     {
-      "key": "imageInput-1",
+      "key": "sourceImage",
       "label": "Starting Frame",
       "type": "image",
       "required": true
     },
     {
-      "key": "prompt-1",
+      "key": "motionPrompt",
       "label": "Motion Prompt",
       "type": "text",
       "required": false,
@@ -21,111 +21,99 @@
   ],
   "nodes": [
     {
+      "id": "workflow-input-source-image",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
       "data": {
+        "label": "Starting Frame",
         "config": {
-          "inputName": "imageInput-1",
+          "inputName": "sourceImage",
           "inputType": "image",
           "required": true
-        },
-        "label": "Starting Frame"
-      },
-      "id": "imageInput-1",
+        }
+      }
+    },
+    {
+      "id": "workflow-input-motion-prompt",
+      "type": "workflowInput",
       "position": {
-        "x": 50,
+        "x": 0,
         "y": 150
       },
-      "type": "workflowInput"
-    },
-    {
       "data": {
+        "label": "Motion Prompt",
         "config": {
-          "defaultValue": "Cinematic slow motion with subtle camera movement",
-          "inputName": "prompt-1",
+          "inputName": "motionPrompt",
           "inputType": "text",
-          "required": false
-        },
-        "label": "Motion Prompt"
-      },
-      "id": "prompt-1",
-      "position": {
-        "x": 50,
-        "y": 350
-      },
-      "type": "workflowInput"
+          "required": false,
+          "defaultValue": "Cinematic slow motion with subtle camera movement"
+        }
+      }
     },
     {
+      "id": "video-gen",
+      "type": "genfeedAction",
+      "position": {
+        "x": 350,
+        "y": 75
+      },
       "data": {
+        "label": "Video Generator",
         "config": {
           "actionId": "videoGen",
           "parameters": {
+            "model": "veo-3.1-fast",
             "aspectRatio": "16:9",
             "duration": 8,
-            "generateAudio": false,
-            "inputImage": null,
-            "inputPrompt": null,
-            "jobId": null,
-            "label": "Video Generator",
-            "lastFrame": null,
-            "model": "veo-3.1-fast",
-            "negativePrompt": "blurry, distorted, artifacts",
-            "outputVideo": null,
-            "referenceImages": [],
             "resolution": "1080p",
-            "status": "idle"
+            "generate_audio": false,
+            "negativePrompt": "blurry, distorted, artifacts"
           }
-        },
-        "label": "Video Generator"
-      },
-      "id": "videoGen-1",
-      "position": {
-        "x": 400,
-        "y": 200
-      },
-      "type": "genfeedAction"
+        }
+      }
     },
     {
+      "id": "output-video",
+      "type": "genfeedAction",
+      "position": {
+        "x": 700,
+        "y": 75
+      },
       "data": {
+        "label": "Final Video",
         "config": {
           "actionId": "workflow.collect-output",
           "parameters": {
-            "inputMedia": null,
-            "inputType": "video",
-            "label": "Final Output",
-            "outputName": "generated-video",
-            "status": "idle"
+            "outputName": "video"
           }
-        },
-        "label": "Final Output"
-      },
-      "id": "output-1",
-      "position": {
-        "x": 750,
-        "y": 200
-      },
-      "type": "genfeedAction"
+        }
+      }
     }
   ],
   "edges": [
     {
-      "id": "e1",
-      "source": "imageInput-1",
-      "sourceHandle": "image",
-      "target": "videoGen-1",
+      "id": "edge-image",
+      "source": "workflow-input-source-image",
+      "target": "video-gen",
+      "sourceHandle": "value",
       "targetHandle": "image"
     },
     {
-      "id": "e2",
-      "source": "prompt-1",
-      "sourceHandle": "text",
-      "target": "videoGen-1",
+      "id": "edge-prompt",
+      "source": "workflow-input-motion-prompt",
+      "target": "video-gen",
+      "sourceHandle": "value",
       "targetHandle": "prompt"
     },
     {
-      "id": "e3",
-      "source": "videoGen-1",
-      "sourceHandle": "video",
-      "target": "output-1",
-      "targetHandle": "media"
+      "id": "edge-output",
+      "source": "video-gen",
+      "target": "output-video",
+      "sourceHandle": "videoUrl",
+      "targetHandle": "value"
     }
   ]
 }
