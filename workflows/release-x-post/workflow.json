@@ -28,6 +28,14 @@
       "required": true,
       "type": "text",
       "defaultValue": ""
+    },
+    {
+      "key": "brandId",
+      "label": "Brand",
+      "description": "Brand the draft is saved on. Set its id as the default when you install the workflow.",
+      "required": false,
+      "type": "text",
+      "defaultValue": ""
     }
   ],
   "nodes": [
@@ -80,6 +88,22 @@
       }
     },
     {
+      "id": "workflow-input-brandId",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 460
+      },
+      "data": {
+        "label": "Brand",
+        "config": {
+          "inputName": "brandId",
+          "inputType": "text",
+          "required": false
+        }
+      }
+    },
+    {
       "id": "prompt-constructor",
       "type": "genfeedAction",
       "position": {
@@ -88,7 +112,11 @@
       },
       "data": {
         "label": "Build Post Prompt",
-        "inputVariableKeys": [],
+        "inputVariableKeys": [
+          "tag",
+          "changelogUrl",
+          "notes"
+        ],
         "config": {
           "actionId": "promptConstructor",
           "parameters": {
@@ -115,22 +143,6 @@
             "model": "openai/gpt-6-luna",
             "temperature": 0.5
           }
-        }
-      }
-    },
-    {
-      "id": "brand-context",
-      "type": "genfeedAction",
-      "position": {
-        "x": 720,
-        "y": 390
-      },
-      "data": {
-        "label": "Brand",
-        "inputVariableKeys": [],
-        "config": {
-          "actionId": "brandContext",
-          "parameters": {}
         }
       }
     },
@@ -178,30 +190,8 @@
   ],
   "edges": [
     {
-      "id": "edge-tag-to-prompt",
-      "source": "workflow-input-tag",
-      "sourceHandle": "value",
-      "target": "prompt-constructor",
-      "targetHandle": "tag"
-    },
-    {
-      "id": "edge-changelogUrl-to-prompt",
-      "source": "workflow-input-changelogUrl",
-      "sourceHandle": "value",
-      "target": "prompt-constructor",
-      "targetHandle": "changelogUrl"
-    },
-    {
-      "id": "edge-notes-to-prompt",
-      "source": "workflow-input-notes",
-      "sourceHandle": "value",
-      "target": "prompt-constructor",
-      "targetHandle": "notes"
-    },
-    {
       "id": "edge-prompt-to-llm",
       "source": "prompt-constructor",
-      "sourceHandle": "prompt",
       "target": "llm-post",
       "targetHandle": "prompt"
     },
@@ -214,15 +204,13 @@
     },
     {
       "id": "edge-brand-to-publish",
-      "source": "brand-context",
-      "sourceHandle": "brandId",
+      "source": "workflow-input-brandId",
       "target": "publish-draft",
       "targetHandle": "brand"
     },
     {
-      "id": "edge-llm-to-output",
-      "source": "llm-post",
-      "sourceHandle": "text",
+      "id": "edge-publish-to-output",
+      "source": "publish-draft",
       "target": "workflow-output-post",
       "targetHandle": "value"
     }
