@@ -239,6 +239,12 @@ function checkWorkflow(folder) {
       fail(`node "${node.id}" needs data with a label and a config object`);
     } else if (node.type === 'genfeedAction' && !isText(node.data.config.actionId)) {
       fail(`node "${node.id}" is an action and needs config.actionId`);
+    } else {
+      // A short key like "veo-3.1" matches no model row, so the app's retired-model check skips it.
+      const model = node.data.config.parameters?.model ?? node.data.config.model;
+      if (model !== undefined && (!isText(model) || !model.includes('/'))) {
+        fail(`node "${node.id}" model "${model}" must be a full model key such as owner/name`);
+      }
     }
   }
   const edges = workflow.edges ?? [];
