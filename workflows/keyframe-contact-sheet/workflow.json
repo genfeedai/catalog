@@ -67,7 +67,8 @@
           "actionId": "imageGen",
           "parameters": {
             "model": "nano-banana-pro",
-            "aspectRatio": "16:9"
+            "width": 1920,
+            "height": 1080
           }
         }
       }
