@@ -1,0 +1,206 @@
+{
+  "key": "ugc-talking-video",
+  "label": "UGC Talking Video",
+  "category": "generation",
+  "icon": "video",
+  "description": "Ship a talking-to-camera UGC video in one run. Change the pitch, the avatar, the voice and the setup; the model and prompt stay the same. 15 seconds, vertical, native speech with lip sync. Prompt: ugc-talking-video.",
+  "inputVariables": [
+    {
+      "key": "avatar",
+      "label": "Avatar",
+      "type": "image",
+      "required": true,
+      "description": "The person who talks. Use a persona you own or have consent for."
+    },
+    {
+      "key": "script",
+      "label": "Pitch",
+      "type": "text",
+      "required": true,
+      "description": "Spoken word for word. About 35 to 45 words fit in 15 seconds."
+    },
+    {
+      "key": "voice",
+      "label": "Voice",
+      "type": "text",
+      "required": false,
+      "defaultValue": "A warm, friendly, natural voice with a relaxed pace.",
+      "description": "Describe the voice: gender, age, tone, accent, energy."
+    },
+    {
+      "key": "setup",
+      "label": "Setup",
+      "type": "text",
+      "required": false,
+      "defaultValue": "Sitting at a tidy home desk with a laptop, a soft ring light behind the camera, and a cozy room softly out of focus behind.",
+      "description": "Where they are and what is around them."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "workflow-input-avatar",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "Avatar",
+        "config": {
+          "inputName": "avatar",
+          "inputType": "image",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "workflow-input-script",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "label": "Pitch",
+        "config": {
+          "inputName": "script",
+          "inputType": "text",
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "workflow-input-voice",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "data": {
+        "label": "Voice",
+        "config": {
+          "inputName": "voice",
+          "inputType": "text",
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "workflow-input-setup",
+      "type": "workflowInput",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "data": {
+        "label": "Setup",
+        "config": {
+          "inputName": "setup",
+          "inputType": "text",
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "ai-prompt-constructor-ugc",
+      "type": "genfeedAction",
+      "position": {
+        "x": 280,
+        "y": 300
+      },
+      "data": {
+        "label": "UGC Prompt",
+        "inputVariableKeys": [],
+        "config": {
+          "actionId": "promptConstructor",
+          "parameters": {
+            "template": "Create a hyper-realistic vertical smartphone video of the person in the reference image talking straight to camera, like an authentic UGC clip.\n\nIDENTITY:\n\nUse the reference image as the exclusive identity reference. Keep the face, hairstyle, skin tone, build and outfit identical throughout the entire video.\n\nSETUP:\n\n{{setup}}\n\nPERFORMANCE:\n\nThey speak directly to the camera, as if telling a friend about something they really use. Natural, expressive and warm, never like an advertisement.\n\nInclude natural blinking, eyebrow movements, small head tilts, nods and spontaneous smiles. Use natural hand gestures that match the words. Avoid a static posture, repetitive gestures and robotic movement.\n\nCAMERA & LIGHTING:\n\nAuthentic smartphone front-camera recording, vertical 9:16, chest-up framing, slight natural handheld movement. Natural light that matches the setup, realistic skin texture with visible pores, light smartphone compression.\n\nEXACT SCRIPT:\n\n“{{script}}”\n\nVOICE & DELIVERY:\n\n{{voice}}\n\nNatural conversational pacing, dynamic intonation, subtle breaths. Synchronize facial expressions and gestures with the meaning of the script.\n\nSTRICT REQUIREMENTS:\n\nExactly 15 seconds.\nSpeak only the provided script, word for word, and finish speaking before the clip ends.\nStart speaking immediately.\nAccurate lip sync.\nNo invented, repeated or skipped words.\nNo on-screen text, subtitles, captions or logos.\nNo cuts, transitions, graphics or B-roll.\nNo background music.\nNo beauty filters or artificial skin smoothing.\nNo identity drift or distorted hands.\nNo exaggerated acting.",
+            "variables": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "generate-ugc-video",
+      "type": "genfeedAction",
+      "position": {
+        "x": 560,
+        "y": 200
+      },
+      "data": {
+        "label": "Generate UGC Video",
+        "inputVariableKeys": [],
+        "config": {
+          "actionId": "videoGen",
+          "parameters": {
+            "model": "fal/google/gemini-omni-flash",
+            "duration": 15,
+            "width": 1080,
+            "height": 1920,
+            "aspectRatio": "9:16",
+            "resolution": "720p",
+            "generate_audio": true
+          }
+        }
+      }
+    },
+    {
+      "id": "workflow-output-video",
+      "type": "genfeedAction",
+      "position": {
+        "x": 840,
+        "y": 200
+      },
+      "data": {
+        "label": "Video",
+        "inputVariableKeys": [],
+        "config": {
+          "actionId": "workflow.collect-output",
+          "parameters": {
+            "outputName": "video"
+          }
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-script-prompt",
+      "source": "workflow-input-script",
+      "target": "ai-prompt-constructor-ugc",
+      "targetHandle": "script"
+    },
+    {
+      "id": "edge-voice-prompt",
+      "source": "workflow-input-voice",
+      "target": "ai-prompt-constructor-ugc",
+      "targetHandle": "voice"
+    },
+    {
+      "id": "edge-setup-prompt",
+      "source": "workflow-input-setup",
+      "target": "ai-prompt-constructor-ugc",
+      "targetHandle": "setup"
+    },
+    {
+      "id": "edge-prompt-video",
+      "source": "ai-prompt-constructor-ugc",
+      "target": "generate-ugc-video",
+      "targetHandle": "prompt"
+    },
+    {
+      "id": "edge-avatar-video",
+      "source": "workflow-input-avatar",
+      "sourceHandle": "value",
+      "target": "generate-ugc-video",
+      "targetHandle": "image"
+    },
+    {
+      "id": "edge-video-output",
+      "source": "generate-ugc-video",
+      "sourceHandle": "videoUrl",
+      "target": "workflow-output-video",
+      "targetHandle": "value"
+    }
+  ]
+}
