@@ -1,0 +1,9 @@
+{
+  "key": "christmas-winter-walk",
+  "label": "Winter walk",
+  "type": "image-edit",
+  "description": "Snowy street at dusk.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/christmas-winter-walk.webp",
+  "prompt": "This exact person walking on a snowy city street at dusk, wool coat and scarf, snowflakes in the air, glowing shop windows and Christmas lights in soft bokeh, cinematic cool blue twilight with warm window highlights, natural candid pose. Keep the face, hair, skin tone, age and expression of the person in the photo exactly recognisable: same facial features and proportions, nothing altered or beautified. Natural anatomy, correct hands, no text or logos.",
+  "values": {}
+}

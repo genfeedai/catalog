@@ -1,0 +1,9 @@
+{
+  "key": "christmas-fireside",
+  "label": "Cozy fireside",
+  "type": "image-edit",
+  "description": "Warm light, knit blanket.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/christmas-fireside.webp",
+  "prompt": "This exact person relaxing by a crackling fireplace on Christmas Eve, wrapped in a chunky cream knit blanket, warm amber firelight on their face, a decorated tree glowing softly behind them. Cozy, intimate, natural candid mood. Keep the face, hair, skin tone, age and expression of the person in the photo exactly recognisable: same facial features and proportions, nothing altered or beautified. Natural anatomy, correct hands, no text or logos.",
+  "values": {}
+}
