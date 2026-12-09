@@ -20,6 +20,7 @@ Each preset is a folder, `presets/<group>/<key>/preset.json`, with a `cover`: th
 | `ad` | Video ad presets with their prompt sections |
 | `cinematic` | Cinematic short presets with shot plans |
 | `b2b` | B2B playbooks with reference slots and allowed models |
+| `seasonal` | Event looks that restyle a customer photo (Christmas first), run on the `single-image` workflow |
 
 `presets/catalog.json` lists the groups and the order the app shows the presets in.
 

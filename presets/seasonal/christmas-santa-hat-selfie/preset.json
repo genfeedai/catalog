@@ -1,0 +1,9 @@
+{
+  "key": "christmas-santa-hat-selfie",
+  "label": "Santa hat selfie",
+  "type": "image-edit",
+  "description": "Bright, playful, made to share.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/christmas-santa-hat-selfie.webp",
+  "prompt": "A bright, playful selfie of this exact person wearing a red Santa hat, smiling, arm's-length phone-camera framing, festive string lights and a small Christmas tree behind them, cheerful holiday colors, crisp flash-lit look. Keep the face, hair, skin tone, age and expression of the person in the photo exactly recognisable: same facial features and proportions, nothing altered or beautified. Natural anatomy, correct hands, no text or logos.",
+  "values": {}
+}
