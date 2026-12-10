@@ -137,9 +137,10 @@
             "duration": 15,
             "width": 1080,
             "height": 1920,
-            "aspectRatio": "9:16",
             "resolution": "720p",
-            "generate_audio": true
+            "generate_audio": true,
+            "aspect_ratio": "9:16",
+            "prompt": "UGC talking video"
           }
         }
       }
@@ -191,7 +192,6 @@
     {
       "id": "edge-avatar-video",
       "source": "workflow-input-avatar",
-      "sourceHandle": "value",
       "target": "generate-ugc-video",
       "targetHandle": "image"
     },
