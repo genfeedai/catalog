@@ -3,7 +3,7 @@
   "label": "Fashion Camera Loop",
   "category": "generation",
   "icon": "video",
-  "description": "Turn one fashion photo into a camera loop. Approve a 3×3 sheet, inspect nine stills, then test two moves. Approve the preview only if you want to pay for the other seven moves and final edit. The last shot returns to the first.",
+  "description": "Make a nine-move loop from one photo. The full run reserves credits for the sheet and all nine moves. Review the sheet, the stills and a two-move preview before continuing. For a smaller reservation use Camera Motion Test with three saved stills.",
   "inputVariables": [
     {
       "key": "subjectImage",
