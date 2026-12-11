@@ -1,11 +1,11 @@
 {
   "key": "ugc-product-demo",
-  "label": "UGC Product Demo",
+  "label": "UGC Video Demo",
   "category": "generation",
   "icon": "video",
-  "version": 1,
-  "changeSummary": "Phone-style UGC product demo with approval of the script, the start frame and the drafts before any final clip.",
-  "description": "Turn a product, an angle and one character photo into a vertical 20 second phone-style product demo with a spoken script. It stops for your approval three times: the script with five alternative hooks, a start frame of her holding the product, and a draft reel of four cut shots on a fast model, before the final clips run on the top model with hard cuts and captions. Every shot restates the place, the light and the identity lock and bans the polished defaults, because a video model forgets the previous shot. It shows what the product does instead of a personal result, so label the post as AI-generated where the platform asks. Each shot is generated at most twice, so a run is at most eight clips and one still.",
+  "version": 2,
+  "changeSummary": "Named UGC Video Demo so a request for a UGC video finds it first.",
+  "description": "UGC video ad: turn a product, an angle and one character photo into a vertical 20 second phone-style product demo with a spoken script. It stops for your approval three times: the script with five alternative hooks, a start frame of her holding the product, and a draft reel of four cut shots on a fast model, before the final clips run on the top model with hard cuts and captions. Every shot restates the place, the light and the identity lock and bans the polished defaults, because a video model forgets the previous shot. It shows what the product does instead of a personal result, so label the post as AI-generated where the platform asks. Each shot is generated at most twice, so a run is at most eight clips and one still.",
   "inputVariables": [
     {
       "key": "product",
