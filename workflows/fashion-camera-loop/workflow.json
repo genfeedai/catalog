@@ -653,14 +653,14 @@
       "id": "e-move-1-preview-video-1",
       "source": "move-1",
       "target": "preview",
-      "targetHandle": "video-1",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
       "id": "e-move-1-loop-video-1",
       "source": "move-1",
       "target": "loop",
-      "targetHandle": "video-1",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -694,14 +694,14 @@
       "id": "e-move-2-preview-video-2",
       "source": "move-2",
       "target": "preview",
-      "targetHandle": "video-2",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
       "id": "e-move-2-loop-video-2",
       "source": "move-2",
       "target": "loop",
-      "targetHandle": "video-2",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -735,7 +735,7 @@
       "id": "e-move-3-loop-video-3",
       "source": "move-3",
       "target": "loop",
-      "targetHandle": "video-3",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -769,7 +769,7 @@
       "id": "e-move-4-loop-video-4",
       "source": "move-4",
       "target": "loop",
-      "targetHandle": "video-4",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -803,7 +803,7 @@
       "id": "e-move-5-loop-video-5",
       "source": "move-5",
       "target": "loop",
-      "targetHandle": "video-5",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -837,7 +837,7 @@
       "id": "e-move-6-loop-video-6",
       "source": "move-6",
       "target": "loop",
-      "targetHandle": "video-6",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -871,7 +871,7 @@
       "id": "e-move-7-loop-video-7",
       "source": "move-7",
       "target": "loop",
-      "targetHandle": "video-7",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -905,7 +905,7 @@
       "id": "e-move-8-loop-video-8",
       "source": "move-8",
       "target": "loop",
-      "targetHandle": "video-8",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
@@ -939,7 +939,7 @@
       "id": "e-move-9-loop-video-9",
       "source": "move-9",
       "target": "loop",
-      "targetHandle": "video-9",
+      "targetHandle": "videos",
       "sourceHandle": "videoUrl"
     },
     {
