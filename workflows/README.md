@@ -19,3 +19,15 @@ Values are final: a model name or a prompt is written out, not looked up in code
 The Genfeed app pins this folder at a commit and loads the pinned copy. If a pinned workflow names a node type or an action the running app does not know, the app refuses that workflow and keeps the version it already has.
 
 Code-owned system workflows (agent turns, Clipper, publishing, maintenance, the scheduled platform automations) are not catalog items and do not belong here.
+
+## Story films
+
+Choose an occasion preset such as `christmas-film-kids`. Its `values` link the questionnaire, scene template and illustration style. Resolve title and sample text in the chosen language and replace `{{names}}` with the display names. Show the sample before offering the book. When the film type changes, switch questionnaires. Ask only questions whose `when` condition matches, and discard hidden answers. The three photo modes accept a group photo, individual portraits or descriptions alone.
+
+- Pass a single authorized cast reference in `art.referenceImage` when available. Combine separate portraits into one cast sheet first. Otherwise omit the field. Reuse the same cast description and style prompt for the poster and every scene. Set the poster's top-level `brandId` to the same house brand as `art.brandId`. Only paid orders may request a printable poster.
+- Pass story details alone in `answersJson`. Exclude contact details, uploads, letter and payment data. Use the scene preset prompt as `sceneTemplate` and the occasion prompt as `occasion`. Validate the returned `scriptJson` before generating media. Require 12, 16 or 24 scenes with 4, 5 or 8 motion cues respectively.
+- Send that same JSON text and its parsed `scenes` to `story-film-scenes`. The review gate holds the script in `caption` and indexed drawing results in `media`. Match each `result.imageUrl` to its scene by index. Apply approved changes before deriving the render inputs.
+- Pass all approved scenes, the subset with motion cues and original zero-based `sceneIndex`, and the ordered spoken lines. Append a purchased adult letter as one final line, up to 400 characters. Add an approved voice ID and house brand ID to the locale narrator preset values. Supply a licensed music URL. The composer matches indexed clips to the motion subset and uses the measured recordings to time the edit.
+- Run only purchased add-ons. The book uses illustrated scenes. The children's radio play and closing song use the approved script. Pass the finished song URL to the film render for the credits.
+
+Register `story-film-illustration`, `story-film-motion` and `story-film-speech` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
