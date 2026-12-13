@@ -54,6 +54,14 @@ test('each locale uses the speech workflow model', () => {
     const { values } = preset('story-film', `story-film-narrator-${locale}`);
     assert.equal(values.language, locale);
     assert.equal(values.model, model);
+    // Buyers choose between these; the first is the default.
+    assert.ok(values.voices.length >= 2 && values.voices.length <= 3);
+    for (const field of ['id', 'slug']) {
+      assert.equal(new Set(values.voices.map(voice => voice[field])).size, values.voices.length);
+    }
+    for (const voice of values.voices) {
+      for (const field of ['id', 'slug', 'name', 'description']) assert.ok(voice[field]?.trim(), `${locale} voice needs ${field}`);
+    }
   }
 });
 
