@@ -1,0 +1,13 @@
+{
+  "key": "valentines-card",
+  "label": "Valentine’s Day · Card",
+  "type": "image-edit",
+  "description": "Hand-painted rose border with ivory space for a separate dedication.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Hand-painted rose border with ivory space for a separate dedication. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "valentines",
+    "look": "card",
+    "review": "pending"
+  }
+}

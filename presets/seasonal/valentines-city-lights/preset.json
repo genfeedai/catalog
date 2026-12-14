@@ -1,0 +1,13 @@
+{
+  "key": "valentines-city-lights",
+  "label": "Valentine’s Day · City lights",
+  "type": "image-edit",
+  "description": "Coral streetlights reflected in rain on a quiet pavement.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Coral streetlights reflected in rain on a quiet pavement. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "valentines",
+    "look": "city-lights",
+    "review": "pending"
+  }
+}

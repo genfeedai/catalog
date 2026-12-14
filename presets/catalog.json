@@ -37,7 +37,16 @@
       "christmas-winter-walk",
       "christmas-film-couple",
       "christmas-film-two-adults",
-      "christmas-film-kids"
+      "christmas-film-kids",
+      "valentines-paper-heart",
+      "valentines-cafe",
+      "valentines-photo-booth",
+      "valentines-garden",
+      "valentines-city-lights",
+      "valentines-card",
+      "valentines-film-couple",
+      "valentines-film-two-adults",
+      "valentines-film-kids"
     ],
     "story-film": [
       "story-film-style-watercolor",
@@ -53,7 +62,14 @@
       "story-film-narrator-de",
       "story-film-narrator-fr",
       "story-film-narrator-es",
-      "story-film-music"
+      "story-film-music",
+      "story-film-music-valentines",
+      "story-film-questions-valentines-couple",
+      "story-film-questions-valentines-two-adults",
+      "story-film-questions-valentines-kids",
+      "story-film-scenes-gift-kids",
+      "story-film-scenes-gift-couple",
+      "story-film-scenes-gift-two-adults"
     ]
   }
 }
