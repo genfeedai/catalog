@@ -51,6 +51,13 @@ function checkItem(folder, file, fields, keys) {
 function checkCover(folder, file = 'preset.json') {
   const cover = readObject(`${folder}/${file}`)?.cover;
   if (typeof cover !== 'string') return;
+  if (file === 'preset.json') {
+    const prefix = `${COVER_PREFIX}assets/cards/presets/${path.basename(folder)}`;
+    if (!cover.startsWith(prefix) || !/^(?:-[1-9]\d*)?\.webp$/.test(cover.slice(prefix.length))) {
+      errors.push(`${folder}: cover must be ${prefix}.webp or a numbered -N.webp revision`);
+    }
+    return;
+  }
   let url;
   try {
     url = new URL(cover);
