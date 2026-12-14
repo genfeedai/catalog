@@ -1,0 +1,41 @@
+{
+  "key": "wedding-film-couple",
+  "label": "Wedding · Couple",
+  "type": "video",
+  "description": "Two threads met in a single knot.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Follow two threads through preparations to a keepsake knot. Use only supplied vows, roles and customs. Do not assign genders. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "wedding",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-wedding-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-wedding",
+    "title": {
+      "en": "Wedding · {{names}}",
+      "fr": "Mariage · {{names}}",
+      "de": "Hochzeit · {{names}}",
+      "es": "Boda · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — Two threads met in a single knot.",
+      "fr": "{{names}} — Deux fils se sont rejoints en un seul nœud.",
+      "de": "{{names}} — Zwei Fäden trafen sich in einem Knoten.",
+      "es": "{{names}} — Dos hilos se unieron en un solo nudo."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

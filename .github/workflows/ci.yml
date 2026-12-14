@@ -22,3 +22,6 @@ jobs:
 
       - name: Validate catalog
         run: node scripts/validate.mjs
+
+      - name: Test story contracts
+        run: node --test scripts/*.test.mjs

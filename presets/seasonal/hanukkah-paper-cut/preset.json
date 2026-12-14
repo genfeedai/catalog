@@ -1,0 +1,13 @@
+{
+  "key": "hanukkah-paper-cut",
+  "label": "Hanukkah · Paper cut",
+  "type": "image-edit",
+  "description": "Layered indigo, cream and gold cut paper.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Layered indigo, cream and gold cut paper. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. Leave lamps and dreidels for reviewed overlays only. A lamp has eight main lights plus a distinct shamash, lit for the selected night. Use נ ג ה פ in Israel or נ ג ה ש elsewhere only on reviewed dreidel artwork. Never guess region or night.",
+  "values": {
+    "event": "hanukkah",
+    "look": "paper-cut",
+    "review": "pending"
+  }
+}

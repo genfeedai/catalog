@@ -1,0 +1,13 @@
+{
+  "key": "new-baby-card",
+  "label": "Welcome, little one · Card",
+  "type": "image-edit",
+  "description": "Mint wash around a blank oval.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Mint wash around a blank oval. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. Show babies securely supported by an adult, fully clothed, away from loose objects.",
+  "values": {
+    "event": "new-baby",
+    "look": "card",
+    "review": "pending"
+  }
+}

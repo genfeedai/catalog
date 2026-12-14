@@ -1,0 +1,13 @@
+{
+  "key": "mothers-day-card",
+  "label": "Mother’s Day · Card",
+  "type": "image-edit",
+  "description": "Botanical pencil border with a blank inset.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Botanical pencil border with a blank inset. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "mothers-day",
+    "look": "card",
+    "review": "pending"
+  }
+}

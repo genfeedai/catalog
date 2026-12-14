@@ -1,0 +1,13 @@
+{
+  "key": "diwali-across-the-miles",
+  "label": "Diwali · Across the miles",
+  "type": "image-edit",
+  "description": "Shared light connecting two homes.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Shared light connecting two homes. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. No deities, sacred symbols, fireworks or children handling flames. Never select a tradition from language or appearance.",
+  "values": {
+    "event": "diwali",
+    "look": "across-the-miles",
+    "review": "pending"
+  }
+}

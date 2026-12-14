@@ -1,0 +1,15 @@
+{
+  "key": "story-film-narrator-en-US",
+  "label": "Regional narration draft · en-US",
+  "type": "video",
+  "description": "Regional narration draft · en-US.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-questions-two-adults.webp",
+  "prompt": "Check US English pronunciation.",
+  "values": {
+    "language": "en-US",
+    "direction": "ltr",
+    "available": false,
+    "voices": [],
+    "review": "pending"
+  }
+}

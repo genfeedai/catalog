@@ -1,0 +1,19 @@
+{
+  "key": "story-film-scenes-remembrance-two-adults",
+  "label": "Pet remembrance · two-adults",
+  "type": "video",
+  "description": "Pet remembrance · two-adults.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-scenes-two-adults.webp",
+  "prompt": "Open on the remembered light. Introduce the pet through the supplied habit. Show one ordinary moment with the named cast. Notice a distinctive marking or movement. Let the memory settle without a forced resolution. Close with the supplied dedication.",
+  "values": {
+    "filmType": "two-adults",
+    "beats": [
+      "Open on the remembered light.",
+      "Introduce the pet through the supplied habit.",
+      "Show one ordinary moment with the named cast.",
+      "Notice a distinctive marking or movement.",
+      "Let the memory settle without a forced resolution.",
+      "Close with the supplied dedication."
+    ]
+  }
+}

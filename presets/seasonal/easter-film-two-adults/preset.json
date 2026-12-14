@@ -1,0 +1,41 @@
+{
+  "key": "easter-film-two-adults",
+  "label": "Easter · Two adults",
+  "type": "video",
+  "description": "A little painted egg held a clue.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Follow a painted pattern to a hidden kindness. Use a family-supplied custom if given and never assume worship or a particular season. Show the stated bond through two viewpoints, including chosen family or friends. Assume no romance. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "easter",
+    "filmType": "two-adults",
+    "questionsKey": "story-film-questions-easter-two-adults",
+    "scenesKey": "story-film-scenes-gift-two-adults",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-easter",
+    "title": {
+      "en": "Easter · {{names}}",
+      "fr": "Pâques · {{names}}",
+      "de": "Ostern · {{names}}",
+      "es": "Pascua · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A little painted egg held a clue.",
+      "fr": "{{names}} — Un petit œuf peint cachait un indice.",
+      "de": "{{names}} — Ein kleines bemaltes Ei barg einen Hinweis.",
+      "es": "{{names}} — Un huevito pintado guardaba una pista."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "key": "pet-memorial-keepsake",
+  "label": "In memory of a pet · Keepsake",
+  "type": "image-edit",
+  "description": "Simple natural wood frame.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Simple natural wood frame. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. Preserve species and markings. No wings, halos, distress or invented people.",
+  "values": {
+    "event": "pet-memorial",
+    "look": "keepsake",
+    "review": "pending"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "key": "eid-al-fitr-film-couple",
+  "label": "Eid al-Fitr · Couple",
+  "type": "video",
+  "description": "A bright envelope waited behind the door.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Follow a colourful envelope through morning preparations after Ramadan. Let its arrival echo a remembered reunion. Use only the family’s greeting. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. No sacrifices, prophets, pilgrimage scenes, ritual reenactments, recitations, calls to prayer or decorative script.",
+  "values": {
+    "event": "eid-al-fitr",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-eid-al-fitr-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-eid-al-fitr",
+    "title": {
+      "en": "Eid al-Fitr · {{names}}",
+      "fr": "Aïd el-Fitr · {{names}}",
+      "de": "Fest des Fastenbrechens · {{names}}",
+      "es": "Eid al-Fitr · {{names}}",
+      "ar": "عيد الفطر · \u2068{{names}}\u2069"
+    },
+    "sample": {
+      "en": "{{names}} — A bright envelope waited behind the door.",
+      "fr": "{{names}} — Une enveloppe colorée attendait derrière la porte.",
+      "de": "{{names}} — Hinter der Tür wartete ein bunter Umschlag.",
+      "es": "{{names}} — Un sobre de colores esperaba detrás de la puerta.",
+      "ar": "\u2068{{names}}\u2069 — كان خلف الباب ظرف ملوّن ينتظر من يفتحه."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr",
+      "ar": "rtl"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es",
+      "ar": "story-film-narrator-ar"
+    }
+  }
+}

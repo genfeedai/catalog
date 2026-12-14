@@ -24,6 +24,18 @@
       "de": "{{names}} — In einem gefalteten Herzen steckte eine kleine Karte eines unvergesslichen Tages.",
       "es": "{{names}} — Un corazón de papel escondía el mapa de un día inolvidable."
     },
-    "review": "pending"
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
   }
 }

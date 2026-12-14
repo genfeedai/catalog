@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-birthday",
+  "label": "Birthday instrumental direction",
+  "type": "video",
+  "description": "Birthday instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Syncopated pizzicato strings with a soft final flourish. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "birthday",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

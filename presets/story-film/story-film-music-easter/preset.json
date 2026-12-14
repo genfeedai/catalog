@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-easter",
+  "label": "Easter instrumental direction",
+  "type": "video",
+  "description": "Easter instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Light marimba with a repeating four-note puzzle. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "easter",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

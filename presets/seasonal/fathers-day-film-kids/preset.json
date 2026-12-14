@@ -1,0 +1,41 @@
+{
+  "key": "fathers-day-film-kids",
+  "label": "Father’s Day · Kids",
+  "type": "video",
+  "description": "A familiar whistle came back as an echo.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Use an echo to connect a small lesson to someone passing it on. Respect the named caregiver without stereotyped hobbies or assumptions about contact. Let a child solve a gentle puzzle with help from a familiar companion. Keep the adventure safe and nonromantic. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "fathers-day",
+    "filmType": "kids",
+    "questionsKey": "story-film-questions-fathers-day-kids",
+    "scenesKey": "story-film-scenes-gift-kids",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-fathers-day",
+    "title": {
+      "en": "Father’s Day · {{names}}",
+      "fr": "Fête des Pères · {{names}}",
+      "de": "Vatertag · {{names}}",
+      "es": "Día del Padre · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A familiar whistle came back as an echo.",
+      "fr": "{{names}} — Un sifflement familier est revenu en écho.",
+      "de": "{{names}} — Ein vertrautes Pfeifen kam als Echo zurück.",
+      "es": "{{names}} — Un silbido familiar volvió como un eco."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

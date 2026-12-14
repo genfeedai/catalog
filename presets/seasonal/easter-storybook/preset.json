@@ -1,0 +1,13 @@
+{
+  "key": "easter-storybook",
+  "label": "Easter · Storybook",
+  "type": "image-edit",
+  "description": "Illustrated rabbit in the margin.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Illustrated rabbit in the margin. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "easter",
+    "look": "storybook",
+    "review": "pending"
+  }
+}

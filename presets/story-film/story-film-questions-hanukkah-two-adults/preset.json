@@ -1,0 +1,484 @@
+{
+  "key": "story-film-questions-hanukkah-two-adults",
+  "label": "Hanukkah · Two adults story questions",
+  "type": "video",
+  "description": "Collect the cast, story details and drawing references one step at a time.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-questions-two-adults.webp",
+  "prompt": "Use the supplied adults’ shared memories and stated relationship to shape a family-friendly illustrated story. Skip unanswered details.",
+  "values": {
+    "filmType": "two-adults",
+    "questions": [
+      {
+        "key": "recipient",
+        "type": "choice",
+        "label": {
+          "en": "Who will open this gift?",
+          "de": "Wer packt dieses Geschenk aus?",
+          "fr": "Qui va ouvrir ce cadeau ?",
+          "es": "¿Quién abrirá este regalo?",
+          "he": "למי מיועדת המתנה?"
+        },
+        "required": true,
+        "options": [
+          {
+            "value": "partner",
+            "label": {
+              "en": "My partner",
+              "de": "Mein Lieblingsmensch",
+              "fr": "Ma moitié",
+              "es": "Mi pareja",
+              "he": "בן או בת הזוג"
+            }
+          },
+          {
+            "value": "kids",
+            "label": {
+              "en": "Children",
+              "de": "Kinder",
+              "fr": "Des enfants",
+              "es": "Niños",
+              "he": "ילדים"
+            }
+          },
+          {
+            "value": "mum",
+            "label": {
+              "en": "My mum",
+              "de": "Meine Mama",
+              "fr": "Ma mère",
+              "es": "Mi madre",
+              "he": "אמא שלי"
+            }
+          },
+          {
+            "value": "parents",
+            "label": {
+              "en": "My parents",
+              "de": "Meine Eltern",
+              "fr": "Mes parents",
+              "es": "Mis padres",
+              "he": "ההורים שלי"
+            }
+          },
+          {
+            "value": "grandparents",
+            "label": {
+              "en": "My grandparents",
+              "de": "Meine Großeltern",
+              "fr": "Mes grands-parents",
+              "es": "Mis abuelos",
+              "he": "סבא וסבתא"
+            }
+          },
+          {
+            "value": "friend",
+            "label": {
+              "en": "A friend",
+              "de": "Eine Freundin oder ein Freund",
+              "fr": "Un ami ou une amie",
+              "es": "Una amiga o un amigo",
+              "he": "חבר או חברה"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "en": "Someone else",
+              "de": "Jemand anderes",
+              "fr": "Une autre personne",
+              "es": "Otra persona",
+              "he": "מישהו אחר"
+            }
+          },
+          {
+            "value": "caregiver",
+            "label": {
+              "en": "A caregiver",
+              "fr": "Une personne qui prend soin de moi",
+              "de": "Eine Bezugsperson",
+              "es": "Alguien que me cuida",
+              "he": "מי שמטפל בי"
+            }
+          },
+          {
+            "value": "siblings",
+            "label": {
+              "en": "Siblings",
+              "fr": "Frères et sœurs",
+              "de": "Geschwister",
+              "es": "Hermanos y hermanas",
+              "he": "אחים ואחיות"
+            }
+          },
+          {
+            "value": "chosen-family",
+            "label": {
+              "en": "Chosen family",
+              "fr": "Famille de cœur",
+              "de": "Wahlfamilie",
+              "es": "Familia elegida",
+              "he": "משפחה שבחרתי"
+            }
+          },
+          {
+            "value": "host",
+            "label": {
+              "en": "Our host",
+              "fr": "La personne qui nous reçoit",
+              "de": "Wer uns einlädt",
+              "es": "Quien nos recibe",
+              "he": "המארחים שלנו"
+            }
+          }
+        ]
+      },
+      {
+        "key": "filmType",
+        "type": "choice",
+        "label": {
+          "en": "Whose story shall we tell?",
+          "de": "Wessen Geschichte erzählen wir?",
+          "fr": "Quelle histoire allons-nous raconter ?",
+          "es": "¿Qué historia contamos?",
+          "he": "של מי הסיפור?"
+        },
+        "required": true,
+        "options": [
+          {
+            "value": "couple",
+            "label": {
+              "en": "A couple",
+              "de": "Ein Paar",
+              "fr": "Un couple",
+              "es": "Una pareja",
+              "he": "זוג"
+            }
+          },
+          {
+            "value": "two-adults",
+            "label": {
+              "en": "Two adults",
+              "de": "Zwei Erwachsene",
+              "fr": "Deux adultes",
+              "es": "Dos adultos",
+              "he": "שני מבוגרים"
+            }
+          },
+          {
+            "value": "kids",
+            "label": {
+              "en": "A children’s adventure",
+              "de": "Ein Kinderabenteuer",
+              "fr": "Une aventure pour enfants",
+              "es": "Una aventura infantil",
+              "he": "ילדים"
+            }
+          }
+        ]
+      },
+      {
+        "key": "people",
+        "type": "people",
+        "label": {
+          "en": "Who appears? Give first names or nicknames, ages and roles.",
+          "fr": "Qui apparaît ? Prénoms ou surnoms, âges et rôles.",
+          "de": "Wer kommt vor? Vornamen oder Spitznamen, Alter und Rollen.",
+          "es": "¿Quién aparece? Nombres o apodos, edades y papeles.",
+          "he": "מי מופיע בסיפור? שמות פרטיים או כינויים, גיל ותפקיד"
+        },
+        "required": true
+      },
+      {
+        "key": "extraPeople",
+        "type": "people",
+        "label": {
+          "en": "Who else should appear? Include first names, ages and roles.",
+          "de": "Wer spielt noch mit? Nenne Vornamen, Alter und Rollen.",
+          "fr": "Qui d’autre aimerais-tu voir ? Ajoute les prénoms, les âges et les rôles.",
+          "es": "¿Quién más aparece? Añade nombres de pila, edades y papeles.",
+          "he": "מי עוד משתתף? שמות, גיל ותפקיד"
+        },
+        "required": false
+      },
+      {
+        "key": "pets",
+        "type": "pets",
+        "label": {
+          "en": "Any pets? Tell us their names and what makes them easy to spot.",
+          "de": "Sind Haustiere dabei? Wie heißen sie und woran erkennt man sie?",
+          "fr": "Des animaux à inclure ? Donne leurs noms et un signe distinctif.",
+          "es": "¿Hay mascotas? Cuéntanos sus nombres y cómo reconocerlas.",
+          "he": "יש חיות מחמד? מה שמן ואיך מזהים אותן?"
+        },
+        "required": false
+      },
+      {
+        "key": "relationship",
+        "type": "text",
+        "label": {
+          "en": "How are the two leads connected?",
+          "de": "Was verbindet die beiden Hauptfiguren?",
+          "fr": "Quel lien unit les deux personnages ?",
+          "es": "¿Qué relación tienen los dos protagonistas?",
+          "he": "מה הקשר בין שתי הדמויות?"
+        },
+        "required": true
+      },
+      {
+        "key": "meeting",
+        "type": "text",
+        "label": {
+          "en": "When does their shared story begin?",
+          "de": "Wann beginnt ihre gemeinsame Geschichte?",
+          "fr": "Quand commence leur histoire commune ?",
+          "es": "¿Cuándo empieza su historia en común?",
+          "he": "איך הכרתם?"
+        },
+        "required": false
+      },
+      {
+        "key": "memory",
+        "type": "text",
+        "label": {
+          "en": "Which day would they happily live again?",
+          "de": "Welchen Tag würden beide gern noch einmal erleben?",
+          "fr": "Quelle journée aimeraient-ils revivre ?",
+          "es": "¿Qué día les gustaría volver a vivir?",
+          "he": "איזה רגע תרצו לזכור?"
+        },
+        "required": true
+      },
+      {
+        "key": "place",
+        "type": "text",
+        "label": {
+          "en": "What place feels like home to them? Leave out the address.",
+          "de": "Wo fühlen sich beide zu Hause? Bitte ohne Adresse.",
+          "fr": "Où se sentent-ils chez eux ? Ne donne pas d’adresse.",
+          "es": "¿Dónde se sienten como en casa? Omite la dirección.",
+          "he": "איזה מקום מרגיש כמו בית? בלי כתובת"
+        },
+        "required": false
+      },
+      {
+        "key": "gesture",
+        "type": "text",
+        "label": {
+          "en": "How does one make life easier for the other?",
+          "de": "Wie erleichtern sich die beiden den Alltag?",
+          "fr": "Comment se facilitent-ils la vie au quotidien ?",
+          "es": "¿Cómo se ayudan en el día a día?",
+          "he": "איזו מחווה מביעה אכפתיות?"
+        },
+        "required": false
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "label": {
+          "en": "What would you like to thank them for?",
+          "de": "Wofür möchtest du dich bei ihnen bedanken?",
+          "fr": "De quoi aimerais-tu les remercier ?",
+          "es": "¿Qué te gustaría agradecerles?",
+          "he": "מה תרצו לאחל או לומר?"
+        },
+        "required": false
+      },
+      {
+        "key": "tradition",
+        "type": "text",
+        "label": {
+          "en": "Which night (1–8), family custom or favourite food should we remember?",
+          "fr": "Quel soir (1 à 8), quelle coutume ou quel plat évoquer ?",
+          "de": "Welchen Abend (1–8), welchen Brauch oder welches Essen sollen wir zeigen?",
+          "es": "¿Qué noche (1–8), costumbre o comida recordamos?",
+          "he": "איזה ערב (1–8), מנהג משפחתי או מאכל אהוב נזכיר?"
+        },
+        "required": false
+      },
+      {
+        "key": "tone",
+        "type": "choice",
+        "label": {
+          "en": "How should the film feel?",
+          "de": "Welche Stimmung passt zum Film?",
+          "fr": "Quelle ambiance souhaites-tu ?",
+          "es": "¿Qué tono quieres para la película?",
+          "he": "איזו אווירה תרצו?"
+        },
+        "required": true,
+        "options": [
+          {
+            "value": "tender",
+            "label": {
+              "en": "Tender",
+              "de": "Liebevoll",
+              "fr": "Tendre",
+              "es": "Tierno",
+              "he": "רכה"
+            }
+          },
+          {
+            "value": "playful",
+            "label": {
+              "en": "Playful",
+              "de": "Verspielt",
+              "fr": "Enjouée",
+              "es": "Divertido",
+              "he": "שובבה"
+            }
+          },
+          {
+            "value": "adventurous",
+            "label": {
+              "en": "Adventurous",
+              "de": "Abenteuerlich",
+              "fr": "Pleine d’aventure",
+              "es": "Aventurero",
+              "he": "הרפתקנית"
+            }
+          },
+          {
+            "value": "quiet",
+            "label": {
+              "en": "Peaceful",
+              "de": "Ruhig",
+              "fr": "Paisible",
+              "es": "Tranquilo",
+              "he": "שקטה"
+            }
+          }
+        ]
+      },
+      {
+        "key": "dedication",
+        "type": "text",
+        "label": {
+          "en": "What should they remember after the last scene?",
+          "de": "Was soll nach der letzten Szene in Erinnerung bleiben?",
+          "fr": "Quel message garder après la dernière scène ?",
+          "es": "¿Qué mensaje quieres que recuerden al final?",
+          "he": "מה תרצו שיזכרו בסוף?"
+        },
+        "required": false
+      },
+      {
+        "key": "letter",
+        "type": "text",
+        "label": {
+          "en": "Would you like to add a letter for the narrator to read? Up to 400 characters.",
+          "de": "Möchtest du einen Brief vorlesen lassen? Bis zu 400 Zeichen.",
+          "fr": "Souhaites-tu ajouter une lettre à lire à voix haute ? 400 caractères maximum.",
+          "es": "¿Quieres que se lea una carta en voz alta? Máximo 400 caracteres.",
+          "he": "להוסיף מכתב להקראה? עד 400 תווים"
+        },
+        "required": false,
+        "maxLength": 400
+      },
+      {
+        "key": "pronunciation",
+        "type": "text",
+        "label": {
+          "en": "How should we pronounce the names? What should we leave out?",
+          "fr": "Comment prononcer les prénoms ? Que faut-il éviter ?",
+          "de": "Wie spricht man die Namen aus? Was sollen wir weglassen?",
+          "es": "¿Cómo se pronuncian los nombres? ¿Qué debemos evitar?",
+          "he": "איך מבטאים את השמות? מה להשמיט?"
+        },
+        "required": false
+      },
+      {
+        "key": "photoMode",
+        "type": "choice",
+        "label": {
+          "en": "How should we draw the cast?",
+          "de": "Wie sollen wir die Figuren zeichnen?",
+          "fr": "Comment dessiner les personnages ?",
+          "es": "¿Cómo dibujamos a los personajes?",
+          "he": "איך נצייר את הדמויות?"
+        },
+        "required": true,
+        "options": [
+          {
+            "value": "together",
+            "label": {
+              "en": "Use one group photo",
+              "de": "Mit einem Gruppenfoto",
+              "fr": "Avec une photo de groupe",
+              "es": "Con una foto de grupo",
+              "he": "תמונה משותפת"
+            }
+          },
+          {
+            "value": "separate",
+            "label": {
+              "en": "Use one photo each",
+              "de": "Mit einem Foto pro Person",
+              "fr": "Avec une photo par personne",
+              "es": "Con una foto por persona",
+              "he": "תמונות נפרדות"
+            }
+          },
+          {
+            "value": "describe",
+            "label": {
+              "en": "Use descriptions only",
+              "de": "Nur mit Beschreibungen",
+              "fr": "Avec des descriptions uniquement",
+              "es": "Solo con descripciones",
+              "he": "תיאור במילים"
+            }
+          }
+        ]
+      },
+      {
+        "key": "groupPhoto",
+        "type": "photos",
+        "label": {
+          "en": "Add a photo of everyone together.",
+          "de": "Füge ein gemeinsames Foto hinzu.",
+          "fr": "Ajoute une photo de groupe.",
+          "es": "Añade una foto de grupo.",
+          "he": "הוסיפו תמונה של כולם יחד"
+        },
+        "required": true,
+        "when": {
+          "key": "photoMode",
+          "equals": "together"
+        }
+      },
+      {
+        "key": "portraits",
+        "type": "photos",
+        "label": {
+          "en": "Add one portrait per person.",
+          "de": "Füge für jede Person ein Porträt hinzu.",
+          "fr": "Ajoute un portrait par personne.",
+          "es": "Añade un retrato por persona.",
+          "he": "הוסיפו תמונת פנים לכל דמות"
+        },
+        "required": true,
+        "when": {
+          "key": "photoMode",
+          "equals": "separate"
+        }
+      },
+      {
+        "key": "descriptions",
+        "type": "descriptions",
+        "label": {
+          "en": "Describe each person’s age, hair, glasses and favourite clothes.",
+          "de": "Beschreibe für jede Person Alter, Haare, Brille und Lieblingskleidung.",
+          "fr": "Pour chaque personne, décris son âge, ses cheveux, ses lunettes et ses vêtements préférés.",
+          "es": "Indica la edad, el pelo, las gafas y la ropa favorita de cada persona.",
+          "he": "תארו גיל, שיער, משקפיים ובגדים אהובים לכל דמות"
+        },
+        "required": true,
+        "when": {
+          "key": "photoMode",
+          "equals": "describe"
+        }
+      }
+    ]
+  }
+}

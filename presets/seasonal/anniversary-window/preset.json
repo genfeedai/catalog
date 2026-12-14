@@ -1,0 +1,13 @@
+{
+  "key": "anniversary-window",
+  "label": "Anniversary · Window",
+  "type": "image-edit",
+  "description": "Overlapping window reflections.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Overlapping window reflections. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "anniversary",
+    "look": "window",
+    "review": "pending"
+  }
+}

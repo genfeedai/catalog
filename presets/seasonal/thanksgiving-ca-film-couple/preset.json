@@ -1,0 +1,49 @@
+{
+  "key": "thanksgiving-ca-film-couple",
+  "label": "Canadian Thanksgiving · Couple",
+  "type": "video",
+  "description": "Early autumn light fell on a favourite recipe.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "In a contemporary Canadian kitchen, follow early autumn light from a familiar object to the person who brings everyone together. Thank them in the family’s words. Avoid US imagery. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. No colonial myths, Pilgrim costumes, Indigenous caricatures, ceremonial dress or invented symbols. Include foods, prayer and customs only if supplied.",
+  "values": {
+    "event": "thanksgiving-ca",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-thanksgiving-ca-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-thanksgiving-ca",
+    "title": {
+      "en": "Canadian Thanksgiving · {{names}}",
+      "fr": "Action de grâce · {{names}}",
+      "de": "Kanadisches Erntedankfest · {{names}}",
+      "es": "Acción de Gracias en Canadá · {{names}}",
+      "en-CA": "Canadian Thanksgiving · {{names}}",
+      "fr-CA": "Action de grâce · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — Early autumn light fell on a favourite recipe.",
+      "fr": "{{names}} — La lumière du début de l’automne éclairait une recette de famille.",
+      "de": "{{names}} — Frühes Herbstlicht fiel auf ein Lieblingsrezept.",
+      "es": "{{names}} — La luz del inicio del otoño iluminó una receta favorita.",
+      "en-CA": "{{names}} — Early autumn light fell on a favourite recipe.",
+      "fr-CA": "{{names}} — La lumière du début de l’automne éclairait une recette de famille."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr",
+      "en-CA": "ltr",
+      "fr-CA": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es",
+      "en-CA": "story-film-narrator-en-CA",
+      "fr-CA": "story-film-narrator-fr-CA"
+    }
+  }
+}

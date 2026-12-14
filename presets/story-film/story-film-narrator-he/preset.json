@@ -1,0 +1,15 @@
+{
+  "key": "story-film-narrator-he",
+  "label": "Narration draft · he",
+  "type": "video",
+  "description": "Narration draft · he.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-questions-two-adults.webp",
+  "prompt": "קראו ברוגע. בדקו את הגיית השמות לפני ההקלטה.",
+  "values": {
+    "language": "he",
+    "direction": "rtl",
+    "available": false,
+    "voices": [],
+    "review": "pending"
+  }
+}

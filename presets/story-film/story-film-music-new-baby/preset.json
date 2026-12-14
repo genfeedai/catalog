@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-new-baby",
+  "label": "Welcome, little one instrumental direction",
+  "type": "video",
+  "description": "Welcome, little one instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "A soft three-note cradle melody on felt piano. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "new-baby",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

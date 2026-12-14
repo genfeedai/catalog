@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-thanksgiving",
+  "label": "Thanksgiving instrumental direction",
+  "type": "video",
+  "description": "Thanksgiving instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "A relaxed piano phrase with brushed percussion. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "thanksgiving",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}
