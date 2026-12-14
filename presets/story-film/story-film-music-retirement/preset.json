@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-retirement",
+  "label": "Retirement instrumental direction",
+  "type": "video",
+  "description": "Retirement instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "A measured clarinet phrase opening into a brighter cadence. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "retirement",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

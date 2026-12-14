@@ -1,0 +1,13 @@
+{
+  "key": "easter-card",
+  "label": "Easter · Card",
+  "type": "image-edit",
+  "description": "Scalloped border in pale yellow.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Scalloped border in pale yellow. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "easter",
+    "look": "card",
+    "review": "pending"
+  }
+}

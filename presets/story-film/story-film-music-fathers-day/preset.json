@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-fathers-day",
+  "label": "Father’s Day instrumental direction",
+  "type": "video",
+  "description": "Father’s Day instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Warm bass and a gently answering flute. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "fathers-day",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

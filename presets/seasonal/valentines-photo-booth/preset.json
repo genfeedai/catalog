@@ -1,0 +1,13 @@
+{
+  "key": "valentines-photo-booth",
+  "label": "Valentine’s Day · Photo booth",
+  "type": "image-edit",
+  "description": "Single monochrome photo booth frame with a red curtain.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Single monochrome photo booth frame with a red curtain. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "valentines",
+    "look": "photo-booth",
+    "review": "pending"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "key": "story-film-narrator-hi",
+  "label": "Narration draft · hi",
+  "type": "video",
+  "description": "Narration draft · hi.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-questions-two-adults.webp",
+  "prompt": "सहज गति से पढ़ें। पहले नामों का उच्चारण जाँचें।",
+  "values": {
+    "language": "hi",
+    "direction": "ltr",
+    "available": false,
+    "voices": [],
+    "review": "pending"
+  }
+}

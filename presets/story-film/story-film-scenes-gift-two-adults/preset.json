@@ -1,0 +1,19 @@
+{
+  "key": "story-film-scenes-gift-two-adults",
+  "label": "Gift story arc · two-adults",
+  "type": "video",
+  "description": "Gift story arc · two-adults.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-scenes-two-adults.webp",
+  "prompt": "Spread these beats in order over the requested scene count. Introduce the occasion’s motif close up. Give each adult a moment to recognise the other’s contribution without assuming romance. Follow the motif into one supplied memory. Shift perspective to reveal a small kindness. Give the motif a new use that fits the dedication. Return to the first image with its meaning changed.",
+  "values": {
+    "filmType": "two-adults",
+    "beats": [
+      "Introduce the occasion’s motif close up.",
+      "Give each adult a moment to recognise the other’s contribution without assuming romance.",
+      "Follow the motif into one supplied memory.",
+      "Shift perspective to reveal a small kindness.",
+      "Give the motif a new use that fits the dedication.",
+      "Return to the first image with its meaning changed."
+    ]
+  }
+}

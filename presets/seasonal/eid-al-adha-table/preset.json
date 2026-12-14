@@ -1,0 +1,13 @@
+{
+  "key": "eid-al-adha-table",
+  "label": "Eid al-Adha · Table",
+  "type": "image-edit",
+  "description": "Illustrated long table outdoors.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Illustrated long table outdoors. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. No sacrifices, prophets, pilgrimage scenes, ritual reenactments, recitations, calls to prayer or decorative script.",
+  "values": {
+    "event": "eid-al-adha",
+    "look": "table",
+    "review": "pending"
+  }
+}

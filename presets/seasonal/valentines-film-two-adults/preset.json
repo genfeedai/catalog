@@ -1,0 +1,41 @@
+{
+  "key": "valentines-film-two-adults",
+  "label": "Valentine’s Day · Two adults",
+  "type": "video",
+  "description": "A folded heart hid a tiny map of a day worth remembering.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Unfold a paper heart into a map. Follow its creases through a shared memory and fold it back around a small act of care. Reserve romance for explicitly named adult partners. Show the stated bond through two viewpoints, including chosen family or friends. Assume no romance. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "valentines",
+    "filmType": "two-adults",
+    "questionsKey": "story-film-questions-valentines-two-adults",
+    "scenesKey": "story-film-scenes-gift-two-adults",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-valentines",
+    "title": {
+      "en": "Valentine’s Day · {{names}}",
+      "fr": "Saint-Valentin · {{names}}",
+      "de": "Valentinstag · {{names}}",
+      "es": "San Valentín · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A folded heart hid a tiny map of a day worth remembering.",
+      "fr": "{{names}} — Un cœur plié cachait le petit plan d’une journée inoubliable.",
+      "de": "{{names}} — In einem gefalteten Herzen steckte eine kleine Karte eines unvergesslichen Tages.",
+      "es": "{{names}} — Un corazón de papel escondía el mapa de un día inolvidable."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

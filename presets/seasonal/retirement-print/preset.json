@@ -1,0 +1,13 @@
+{
+  "key": "retirement-print",
+  "label": "Retirement · Print",
+  "type": "image-edit",
+  "description": "Two-colour linocut on cream paper.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Two-colour linocut on cream paper. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "retirement",
+    "look": "print",
+    "review": "pending"
+  }
+}

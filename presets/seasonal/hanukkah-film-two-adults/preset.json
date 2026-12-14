@@ -1,0 +1,45 @@
+{
+  "key": "hanukkah-film-two-adults",
+  "label": "Hanukkah · Two adults",
+  "type": "video",
+  "description": "A spinning top paused beside a familiar window.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Follow a travelling dreidel for children, a first shared evening for partners or a recipe passed between generations for family. Return to light in a familiar window. Show the stated bond through two viewpoints, including chosen family or friends. Assume no romance. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. Leave lamps and dreidels for reviewed overlays only. A lamp has eight main lights plus a distinct shamash, lit for the selected night. Use נ ג ה פ in Israel or נ ג ה ש elsewhere only on reviewed dreidel artwork. Never guess region or night.",
+  "values": {
+    "event": "hanukkah",
+    "filmType": "two-adults",
+    "questionsKey": "story-film-questions-hanukkah-two-adults",
+    "scenesKey": "story-film-scenes-gift-two-adults",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-hanukkah",
+    "title": {
+      "en": "Hanukkah · {{names}}",
+      "fr": "Hanoucca · {{names}}",
+      "de": "Chanukka · {{names}}",
+      "es": "Janucá · {{names}}",
+      "he": "חנוכה · \u2068{{names}}\u2069"
+    },
+    "sample": {
+      "en": "{{names}} — A spinning top paused beside a familiar window.",
+      "fr": "{{names}} — Une toupie s’est arrêtée près d’une fenêtre familière.",
+      "de": "{{names}} — Ein Kreisel hielt an einem vertrauten Fenster an.",
+      "es": "{{names}} — Una peonza se detuvo junto a una ventana conocida.",
+      "he": "\u2068{{names}}\u2069 — סביבון נעצר ליד חלון מוכר."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr",
+      "he": "rtl"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es",
+      "he": "story-film-narrator-he"
+    }
+  }
+}

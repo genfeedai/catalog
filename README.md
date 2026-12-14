@@ -34,3 +34,25 @@ In every folder the item's folder name is its `key`, and a key never changes: th
 Change the catalog by pull request, then run `node scripts/validate.mjs`. The Genfeed app pins this repository at a commit and loads the pinned copy into its database, and the shop sync reads the same files, so a merged change reaches both when the pin moves.
 
 Licensed MIT, like [genfeedai/skills](https://github.com/genfeedai/skills).
+
+### Gift stories
+
+For a non-Christmas event, select `<event>-film-<filmType>` in `seasonal`.
+Read its `values` for the event, localized title and sample, layout directions,
+questionnaire, scene, style, music and narrator keys. Photo looks are the
+`image-edit` entries with the same `values.event`. Keep the Canadian
+`thanksgiving-ca` and US `thanksgiving` selections independent of language.
+Pass the film prompt as the occasion and the referenced scene prompt as the
+scene template. Keep pronunciation hints out of visible copy. Preserve the
+bidirectional isolates around names in Hebrew and Arabic display strings.
+
+These presets are creative drafts. The shared style covers illustrate the
+medium. They are not sample outputs. Require native and cultural review of
+copy, artwork, name pronunciation and rendered output before launch.
+Resolve narration by exact requested locale independently of display language.
+An absent key, empty voice list or `available: false` disables that selection.
+Confirm configured voices with the provider before offering them. Empty score
+lists mean narration alone. Never substitute a different language or Christmas
+music. Add recordings only after reviewing their rights and attribution.
+
+Run `node --test scripts/*.test.mjs` to check the film contracts.

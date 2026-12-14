@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-diwali",
+  "label": "Diwali instrumental direction",
+  "type": "video",
+  "description": "Diwali instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Gentle acoustic opening, celebratory instrumental middle and cinematic close. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "diwali",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

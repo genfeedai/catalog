@@ -1,0 +1,41 @@
+{
+  "key": "new-baby-film-couple",
+  "label": "Welcome, little one · Couple",
+  "type": "video",
+  "description": "A tiny mitten fit in the palm of a hand.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Follow a mitten from a caring hand to a quiet welcome. Adults or older siblings tell the story. Never invent birth, medical or family details. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. Show babies securely supported by an adult, fully clothed, away from loose objects.",
+  "values": {
+    "event": "new-baby",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-new-baby-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-new-baby",
+    "title": {
+      "en": "Welcome, little one · {{names}}",
+      "fr": "Bienvenue, bébé · {{names}}",
+      "de": "Willkommen, kleines Wunder · {{names}}",
+      "es": "Bienvenida al mundo · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A tiny mitten fit in the palm of a hand.",
+      "fr": "{{names}} — Une toute petite moufle tenait dans le creux d’une main.",
+      "de": "{{names}} — Ein winziger Fäustling passte in eine Handfläche.",
+      "es": "{{names}} — Una manopla diminuta cabía en la palma de una mano."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

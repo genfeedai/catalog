@@ -1,0 +1,41 @@
+{
+  "key": "retirement-film-couple",
+  "label": "Retirement · Couple",
+  "type": "video",
+  "description": "A well-used notebook opened to a blank page.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Let a notebook pass from one person to another carrying a lesson. Leave the last page open. Avoid assumptions about age, job or plans. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "retirement",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-retirement-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-retirement",
+    "title": {
+      "en": "Retirement · {{names}}",
+      "fr": "Départ à la retraite · {{names}}",
+      "de": "Ruhestand · {{names}}",
+      "es": "Jubilación · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A well-used notebook opened to a blank page.",
+      "fr": "{{names}} — Un carnet bien usé s’est ouvert sur une page blanche.",
+      "de": "{{names}} — Ein abgegriffenes Heft schlug sich auf einer leeren Seite auf.",
+      "es": "{{names}} — Un cuaderno gastado se abrió por una página en blanco."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

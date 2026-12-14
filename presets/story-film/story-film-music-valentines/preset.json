@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-valentines",
+  "label": "Valentine’s Day instrumental direction",
+  "type": "video",
+  "description": "Valentine’s Day instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "A lilting piano duet trading a three-note phrase. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "valentines",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

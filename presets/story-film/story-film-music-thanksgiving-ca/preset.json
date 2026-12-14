@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-thanksgiving-ca",
+  "label": "Canadian Thanksgiving instrumental direction",
+  "type": "video",
+  "description": "Canadian Thanksgiving instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Soft acoustic strings with a quiet pulse. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "thanksgiving-ca",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

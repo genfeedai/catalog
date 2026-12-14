@@ -1,0 +1,14 @@
+{
+  "key": "story-film-music-pet-memorial",
+  "label": "In memory of a pet instrumental direction",
+  "type": "video",
+  "description": "In memory of a pet instrumental direction.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-music.webp",
+  "prompt": "Sparse sustained cello with long rests. Narration only by default. Use an instrumental only after rights and cultural review.",
+  "values": {
+    "event": "pet-memorial",
+    "tracks": [],
+    "default": "none",
+    "rightsReview": "pending"
+  }
+}

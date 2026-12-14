@@ -1,0 +1,41 @@
+{
+  "key": "birthday-film-two-adults",
+  "label": "Birthday · Two adults",
+  "type": "video",
+  "description": "A ribbon led from one surprise to the next.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Trace a curling ribbon back through a highlight of the year. Tie it into a bow around a wish. Never invent an age. Show the stated bond through two viewpoints, including chosen family or friends. Assume no romance. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "birthday",
+    "filmType": "two-adults",
+    "questionsKey": "story-film-questions-birthday-two-adults",
+    "scenesKey": "story-film-scenes-gift-two-adults",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-birthday",
+    "title": {
+      "en": "Birthday · {{names}}",
+      "fr": "Anniversaire · {{names}}",
+      "de": "Geburtstag · {{names}}",
+      "es": "Cumpleaños · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A ribbon led from one surprise to the next.",
+      "fr": "{{names}} — Un ruban menait de surprise en surprise.",
+      "de": "{{names}} — Ein Band führte von einer Überraschung zur nächsten.",
+      "es": "{{names}} — Una cinta llevaba de sorpresa en sorpresa."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

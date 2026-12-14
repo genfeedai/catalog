@@ -1,0 +1,13 @@
+{
+  "key": "birthday-card",
+  "label": "Birthday · Card",
+  "type": "image-edit",
+  "description": "Folded card with a blank balloon-shaped inset.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Folded card with a blank balloon-shaped inset. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "birthday",
+    "look": "card",
+    "review": "pending"
+  }
+}

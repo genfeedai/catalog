@@ -1,0 +1,13 @@
+{
+  "key": "thanksgiving-recipe-card",
+  "label": "Thanksgiving · Recipe card",
+  "type": "image-edit",
+  "description": "Illustrated kitchen with a blank recipe card.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Illustrated kitchen with a blank recipe card. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures. No colonial myths, Pilgrim costumes, Indigenous caricatures, ceremonial dress or invented symbols. Include foods, prayer and customs only if supplied.",
+  "values": {
+    "event": "thanksgiving",
+    "look": "recipe-card",
+    "review": "pending"
+  }
+}

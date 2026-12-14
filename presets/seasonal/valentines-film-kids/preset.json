@@ -1,0 +1,41 @@
+{
+  "key": "valentines-film-kids",
+  "label": "Valentine’s Day · Kids",
+  "type": "video",
+  "description": "A folded heart hid a tiny map of a day worth remembering.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Unfold a paper heart into a map. Follow its creases through a shared memory and fold it back around a small act of care. Reserve romance for explicitly named adult partners. Let a child solve a gentle puzzle with help from a familiar companion. Keep the adventure safe and nonromantic. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "valentines",
+    "filmType": "kids",
+    "questionsKey": "story-film-questions-valentines-kids",
+    "scenesKey": "story-film-scenes-gift-kids",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-valentines",
+    "title": {
+      "en": "Valentine’s Day · {{names}}",
+      "fr": "Saint-Valentin · {{names}}",
+      "de": "Valentinstag · {{names}}",
+      "es": "San Valentín · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — A folded heart hid a tiny map of a day worth remembering.",
+      "fr": "{{names}} — Un cœur plié cachait le petit plan d’une journée inoubliable.",
+      "de": "{{names}} — In einem gefalteten Herzen steckte eine kleine Karte eines unvergesslichen Tages.",
+      "es": "{{names}} — Un corazón de papel escondía el mapa de un día inolvidable."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "key": "wedding-terrace",
+  "label": "Wedding · Terrace",
+  "type": "image-edit",
+  "description": "Sunlit terrace with trailing greenery.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Sunlit terrace with trailing greenery. Keep only the supplied subjects, with their actual faces, ages, skin tones, hair and distinguishing features. Preserve natural expressions and anatomy. Leave room for cropping. No lettering, logos or watermarks. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "wedding",
+    "look": "terrace",
+    "review": "pending"
+  }
+}

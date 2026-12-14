@@ -1,0 +1,41 @@
+{
+  "key": "anniversary-film-couple",
+  "label": "Anniversary · Couple",
+  "type": "video",
+  "description": "An old tune brought the first day back.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-style-watercolor.webp",
+  "prompt": "Turn a familiar rhythm into a bridge between then and now. End on a shared beat. Quote no lyrics and assume no marriage. Give each adult partner a turn to notice something the other missed. Preserve supplied clothing and head coverings. Never infer beliefs, customs, ancestry or relationships. No invented rites, blessings, sacred text or religious figures.",
+  "values": {
+    "event": "anniversary",
+    "filmType": "couple",
+    "questionsKey": "story-film-questions-anniversary-couple",
+    "scenesKey": "story-film-scenes-gift-couple",
+    "styleKey": "story-film-style-watercolor",
+    "musicKey": "story-film-music-anniversary",
+    "title": {
+      "en": "Anniversary · {{names}}",
+      "fr": "Anniversaire de rencontre · {{names}}",
+      "de": "Jahrestag · {{names}}",
+      "es": "Aniversario · {{names}}"
+    },
+    "sample": {
+      "en": "{{names}} — An old tune brought the first day back.",
+      "fr": "{{names}} — Un vieil air a fait revivre le premier jour.",
+      "de": "{{names}} — Eine vertraute Melodie holte den ersten Tag zurück.",
+      "es": "{{names}} — Una vieja melodía trajo de vuelta el primer día."
+    },
+    "review": "pending",
+    "directions": {
+      "en": "ltr",
+      "fr": "ltr",
+      "de": "ltr",
+      "es": "ltr"
+    },
+    "narratorKeys": {
+      "en": "story-film-narrator-en",
+      "fr": "story-film-narrator-fr",
+      "de": "story-film-narrator-de",
+      "es": "story-film-narrator-es"
+    }
+  }
+}
