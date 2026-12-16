@@ -3,16 +3,16 @@
   "label": "UGC Creator Swap",
   "category": "generation",
   "icon": "video",
-  "version": 1,
-  "changeSummary": "First version.",
-  "description": "Keep the movement of a UGC video and change the creator, the product and the script. It takes the first frame of your reference video, puts your creator and product into that pose, transfers the movement from the reference, then adds a new voice and matches the lips. It stops for your approval twice: the start frame, then the silent clip. For another script, lock the approved clip and rerun from the voice step, so you do not pay for the movement again. Labels can bend while the product moves, so check the packaging before you approve the clip. Use a reference video you own or have permission to reuse, and label the post as AI-generated where the platform asks.",
+  "version": 2,
+  "changeSummary": "Uses Kling 4.0 to edit the reference video instead of Kling 3 motion transfer. The place now always comes from the reference video, so the Setting input is gone.",
+  "description": "Keep the movement of a UGC video and change the creator, the product and the script. It takes the first frame of your reference video, puts your creator and product into that pose, swaps them into the video with the original movement, place and camera, then adds a new voice and matches the lips. It stops for your approval twice: the start frame, then the swapped clip. For another script, lock the approved clip and rerun from the voice step, so you do not pay for the swap again. Labels can bend while the product moves, so check the packaging before you approve the clip. Use a reference video you own or have permission to reuse, and label the post as AI-generated where the platform asks.",
   "inputVariables": [
     {
       "key": "referenceVideo",
       "label": "Reference video",
       "type": "video",
       "required": true,
-      "description": "The video whose movement you want, 3 to 30 seconds and one continuous shot. Use a video you own or have permission to reuse."
+      "description": "The video to put your creator in. MP4 or MOV, 3 to 30 seconds, one person, one continuous shot, at least 700 pixels on each side. Use a video you own or have permission to reuse."
     },
     {
       "key": "character",
@@ -49,20 +49,12 @@
       "description": "The voice that reads the script."
     },
     {
-      "key": "setting",
-      "label": "Setting",
-      "type": "text",
-      "required": false,
-      "description": "Where the creator is. Leave it to keep the place from the reference video.",
-      "defaultValue": "the same place, light and camera framing as image 1"
-    },
-    {
       "key": "motionPrompt",
-      "label": "Motion notes",
+      "label": "Edit notes",
       "type": "text",
       "required": false,
-      "description": "Extra direction for the movement.",
-      "defaultValue": "Natural handheld phone video. Keep the face, clothes, product shape and label steady through the whole shot."
+      "description": "Extra direction for the swap. The movement, place and camera already follow the reference video.",
+      "defaultValue": "Keep the face, clothes, product shape and label steady through the whole shot."
     }
   ],
   "nodes": [
@@ -131,36 +123,19 @@
       }
     },
     {
-      "id": "input-setting",
+      "id": "input-motionPrompt",
       "type": "workflowInput",
       "position": {
         "x": 0,
         "y": 600
       },
       "data": {
-        "label": "Setting",
-        "config": {
-          "inputName": "setting",
-          "inputType": "text",
-          "required": false,
-          "defaultValue": "the same place, light and camera framing as image 1"
-        }
-      }
-    },
-    {
-      "id": "input-motionPrompt",
-      "type": "workflowInput",
-      "position": {
-        "x": 0,
-        "y": 750
-      },
-      "data": {
-        "label": "Motion notes",
+        "label": "Edit notes",
         "config": {
           "inputName": "motionPrompt",
           "inputType": "text",
           "required": false,
-          "defaultValue": "Natural handheld phone video. Keep the face, clothes, product shape and label steady through the whole shot."
+          "defaultValue": "Keep the face, clothes, product shape and label steady through the whole shot."
         }
       }
     },
@@ -184,25 +159,6 @@
       }
     },
     {
-      "id": "prompt-still",
-      "type": "genfeedAction",
-      "position": {
-        "x": 320,
-        "y": 600
-      },
-      "data": {
-        "label": "Start Frame Prompt",
-        "config": {
-          "actionId": "promptConstructor",
-          "parameters": {
-            "template": "Edit image 1, the opening frame of a phone video. Replace the person in it with the person in image 2. If there is an image 3, it shows a product: replace whatever the person holds or presents with that product, at its real size, with its exact shape, colors and label.\n\nKeep from image 1: the pose, the hand positions, the head angle, how much of the body is in frame, and the camera distance. The video that follows starts from this exact pose.\nKeep from image 2: the face, hair, skin tone, build and clothes. Carry over nothing of the original person.\nPlace: {{setting}}.\n\nA candid phone photo with natural skin texture and everyday light. Remove any captions, stickers, logos or interface elements that sit on top of image 1.",
-            "variables": {}
-          }
-        },
-        "inputVariableKeys": []
-      }
-    },
-    {
       "id": "still",
       "type": "genfeedAction",
       "position": {
@@ -215,6 +171,7 @@
           "actionId": "imageGen",
           "parameters": {
             "model": "google/nano-banana-3",
+            "prompt": "Edit image 1, the opening frame of a phone video. Replace the person in it with the person in image 2. If there is an image 3, it shows a product: replace whatever the person holds or presents with that product, at its real size, with its exact shape, colors and label.\n\nKeep from image 1: the place, the light, the pose, the hand positions, the head angle, how much of the body is in frame, and the camera distance. The video that follows starts from this exact frame.\nKeep from image 2: the face, hair, skin tone, build and clothes. Carry over nothing of the original person.\n\nA candid phone photo with natural skin texture and everyday light. Remove any captions, stickers, logos or interface elements that sit on top of image 1.",
             "width": 1152,
             "height": 2048,
             "resolution": "2K",
@@ -254,14 +211,12 @@
         "y": 300
       },
       "data": {
-        "label": "Transfer The Movement",
+        "label": "Swap The Creator Into The Video",
         "config": {
           "actionId": "motionControl",
           "parameters": {
-            "model": "kwaivgi/kling-v3-motion-control",
-            "qualityMode": "pro",
-            "characterOrientation": "video",
-            "keepOriginalSound": false
+            "model": "kwaivgi/kling-v4.0",
+            "qualityMode": "std"
           }
         },
         "inputVariableKeys": [
@@ -356,20 +311,6 @@
       "target": "opening-frame",
       "sourceHandle": "value",
       "targetHandle": "video"
-    },
-    {
-      "id": "e-input-setting-prompt-still-setting",
-      "source": "input-setting",
-      "target": "prompt-still",
-      "sourceHandle": "value",
-      "targetHandle": "setting"
-    },
-    {
-      "id": "e-prompt-still-still-prompt",
-      "source": "prompt-still",
-      "target": "still",
-      "sourceHandle": "prompt",
-      "targetHandle": "prompt"
     },
     {
       "id": "e-opening-frame-still-image",
