@@ -3,16 +3,16 @@
   "label": "UGC Creator Swap",
   "category": "generation",
   "icon": "video",
-  "version": 2,
-  "changeSummary": "Uses Kling 4.0 to edit the reference video instead of Kling 3 motion transfer. The place now always comes from the reference video, so the Setting input is gone.",
-  "description": "Keep the movement of a UGC video and change the creator, the product and the script. It takes the first frame of your reference video, puts your creator and product into that pose, swaps them into the video with the original movement, place and camera, then adds a new voice and matches the lips. It stops for your approval twice: the start frame, then the swapped clip. For another script, lock the approved clip and rerun from the voice step, so you do not pay for the swap again. Labels can bend while the product moves, so check the packaging before you approve the clip. Use a reference video you own or have permission to reuse, and label the post as AI-generated where the platform asks.",
+  "version": 3,
+  "changeSummary": "Uses Kling 4.0 Flash to edit the reference video instead of Kling 3 motion transfer. The place now always comes from the reference video, so the Setting input is gone.",
+  "description": "Keep the movement of a UGC video and change the creator, the product and the script. It takes the first frame of your reference video, puts your creator and product into that pose, swaps them into the video with the original movement, place and camera, then records a new voice and matches the lips. It stops for your approval twice: the start frame, then the swapped clip. For another script, lock the approved clip and rerun from the voice step, so you do not pay for the swap again. Labels can bend while the product moves, so check the packaging before you approve the clip. Use a reference video you own or have permission to reuse, and label the post as AI-generated where the platform asks.",
   "inputVariables": [
     {
       "key": "referenceVideo",
       "label": "Reference video",
       "type": "video",
       "required": true,
-      "description": "The video to put your creator in. MP4 or MOV, 3 to 30 seconds, one person, one continuous shot, at least 700 pixels on each side. Use a video you own or have permission to reuse."
+      "description": "The video to put your creator in. MP4 or MOV, 3 to 20 seconds, one person, one continuous shot, at least 700 pixels on each side. Use a video you own or have permission to reuse."
     },
     {
       "key": "character",
@@ -215,7 +215,7 @@
         "config": {
           "actionId": "motionControl",
           "parameters": {
-            "model": "kwaivgi/kling-v4.0",
+            "model": "kwaivgi/kling-v4-flash",
             "qualityMode": "std"
           }
         },
