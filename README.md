@@ -28,6 +28,20 @@ for that preset.
 
 `presets/catalog.json` lists the groups and the order the app shows the presets in.
 
+### Editor settings
+
+Three editors offer shortcuts that fill an editable form. Their defaults live
+with the editor because they depend on its controls and limits.
+
+- Storyboard fills the brief, aspect ratio, shot count and runtime budget.
+- Clipper sets the cut mode, maximum clip count and score threshold. The creator supplies the recording.
+- Motion fills the animation prompt, frame count and canvas dimensions within the renderer limits.
+
+These shortcuts have local IDs and translated labels. They have no standalone
+generation or shop listing. MCP lists the preset rows available to the caller
+and uses the same rows for lookup. An editor shortcut ID alone cannot resolve
+a preset.
+
 ## Keys
 
 In every folder the item's folder name is its `key`, and a key never changes: the app database and the shop identify a preset by it.
