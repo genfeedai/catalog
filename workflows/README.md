@@ -31,3 +31,13 @@ Choose an occasion preset such as `christmas-film-kids`. Its `values` link the q
 - Run only purchased add-ons. The book uses illustrated scenes. The children's radio play and closing song use the approved script. Pass the finished song URL to the film render for the credits.
 
 Register `story-film-illustration`, `story-film-motion` and `story-film-speech` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
+
+## Micro-dramas
+
+`micro-drama-season` turns one premise into six vertical episodes of 45 seconds. Each episode is one variation, so a run with `variations: 1` makes episode 1 as a pilot and a run without it makes the whole season. The workflow has no review gate: it runs from premise to captioned episodes without stopping.
+
+- One season plan feeds every episode. The cast and location sections are copied from it word for word into the prompts, and one cast sheet and one location sheet are the references of every first frame.
+- Each episode is three clips of 15 seconds joined with hard cuts. The video model generates the dialogue, so a clip starts from its own 9:16 first frame. Voices are kept alike by description only. Listen across the cuts before publishing.
+- A new run writes a new plan. To continue a story, pass the earlier cast sheet as `castReference` and describe the same characters in `cast`.
+
+Keep every node of an episode labelled with that episode's `variationIndex`, and keep the output node last. Run `node --test scripts/micro-drama.test.mjs` after a change.
