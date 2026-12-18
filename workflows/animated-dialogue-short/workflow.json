@@ -4,7 +4,7 @@
   "category": "generation",
   "icon": "film",
   "version": 1,
-  "description": "Turn a shot list and two speaking roles into a vertical animated short with native dialogue, sound effects and centered captions. Start with an optional opening frame. Muse Video 2 makes one clip per run. Check voices, lip sync and transcription before sharing.",
+  "description": "Turn a shot list and two speaking roles into a vertical animated short with native dialogue, sound effects and centered captions. Add an optional opening frame to guide the cast and setting. Seedance 2.5 makes one clip per run. Check voices, lip sync and transcription before sharing.",
   "inputVariables": [
     {
       "key": "cast",
@@ -47,12 +47,12 @@
       "key": "duration",
       "label": "Seconds",
       "type": "number",
-      "description": "Choose 4 to 30 whole seconds. Try 8 for a test or 26 for a complete story.",
+      "description": "Use 4, 5, 8, 10 or 15 seconds. For a longer story, combine finished scenes with Assemble Dialogue Scenes.",
       "required": false,
       "defaultValue": 8,
       "validation": {
         "min": 4,
-        "max": 30
+        "max": 15
       }
     },
     {
@@ -195,7 +195,7 @@
         "config": {
           "actionId": "videoGen",
           "parameters": {
-            "model": "fal/meta/muse-video-2/text-to-video",
+            "model": "bytedance/seedance-2.5",
             "aspectRatio": "9:16",
             "width": 720,
             "height": 1280,
