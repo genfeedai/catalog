@@ -268,6 +268,17 @@ function checkWorkflow(folder) {
       for (const end of [edge.source, edge.target]) {
         if (!nodeIds.has(end)) fail(`edge "${edge.id}" points at the missing node "${end}"`);
       }
+      // The app refuses an input an action does not declare, after the clips before it are paid for.
+      const target = workflow.nodes.find((node) => node?.id === edge.target);
+      const source = workflow.nodes.find((node) => node?.id === edge.source);
+      const action = target?.data?.config?.actionId;
+      if (action === 'videoStitch' && edge.targetHandle !== 'videos') {
+        fail(`edge "${edge.id}" must use the target handle "videos"; a stitch node takes its clips in edge order`);
+      }
+      // "avoid" and "hooks" are lists in the prompt constructor, so a text input needs another name.
+      if (action === 'promptConstructor' && source?.type === 'workflowInput' && ['avoid', 'hooks'].includes(edge.targetHandle)) {
+        fail(`edge "${edge.id}" sends text to "${edge.targetHandle}", which the prompt constructor takes as a list`);
+      }
     }
   }
 }
