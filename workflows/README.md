@@ -41,3 +41,13 @@ Register `story-film-illustration`, `story-film-motion` and `story-film-speech` 
 - A new run writes a new plan. To continue a story, pass the earlier cast sheet as `castReference` and describe the same characters in `cast`.
 
 Keep every node of an episode labelled with that episode's `variationIndex`, and keep the output node last. Run `node --test scripts/micro-drama.test.mjs` after a change.
+
+## Product label videos
+
+`product-label-video` animates a still of a product and keeps its label sharp. Video models smear and rewrite printed text, so the label is not generated: the still carries a marker where the label goes, and after the clip is made the label artwork is painted over the tracked marker in every frame.
+
+- Give the marker and the label as flat images with the same proportions. The marker is the pattern printed on the product in the still; it needs enough texture to track.
+- `shape` is `can` for cans, bottles and other cylinders and `box` for a flat face. The compositor follows the product's own surface, so the motion prompt keeps the camera locked and the product rigid. A turn of about a quarter is what has been tested.
+- The step fails the run when it cannot find the marker or the product on the first frame. A box face that turns edge-on later in the clip carries no label until it turns back.
+
+Keep the clip's video feeding the composite and the composite feeding the output. Run `node --test scripts/product-label-video.test.mjs` after a change.
