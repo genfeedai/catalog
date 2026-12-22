@@ -65,7 +65,7 @@ test('each locale uses the speech workflow model', () => {
   }
 });
 
-for (const key of ['story-film-script', 'story-film-illustration', 'story-film-poster', 'story-radio-play', 'story-credits-song']) {
+for (const key of ['story-film-script', 'story-film-widescreen', 'story-film-illustration', 'story-film-poster', 'story-radio-play', 'story-credits-song']) {
   test(`${key} binds every variable in its published prompt`, () => {
     const { nodes, edges } = read(`workflows/${key}/workflow.json`);
     const prompt = key === 'story-film-poster' ? 'story-film-illustration' : key;
@@ -76,3 +76,13 @@ for (const key of ['story-film-script', 'story-film-illustration', 'story-film-p
     assert.deepEqual(new Set(handles), new Set([...text.matchAll(/{{(\w+)}}/g)].map(m => m[1])));
   });
 }
+
+test('the TV film gets a widescreen picture of every scene', () => {
+  const { nodes, edges } = read('workflows/story-film-render/workflow.json');
+  const widen = nodes.find(n => n.data.config.parameters?.childWorkflowId === 'story-film-widescreen');
+  assert.ok(edges.some(e => e.source === 'scenes' && e.target === widen.id && e.targetHandle === 'items'));
+  assert.ok(edges.some(e => e.source === widen.id && e.target === 'compose' && e.targetHandle === 'wideScenes'));
+  const draw = read('workflows/story-film-widescreen/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
+  const { width, height } = draw.data.config.parameters;
+  assert.equal(width / height, 16 / 9);
+});
