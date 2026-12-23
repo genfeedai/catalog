@@ -44,10 +44,11 @@ test('the guide covers the whole clip at the same shape', () => {
   for (const key of ['duration', 'width', 'height']) assert.equal(guide[key], video[key], key);
 });
 
-test('the prompt names both references, every figure color and the scene', () => {
+test('the prompt matches figures to characters by order, never by a color that may not be there', () => {
   const { template } = action('promptConstructor').data.config.parameters;
-  for (const text of ['@Video1', '@Image1', 'red figure', 'blue figure', 'yellow figure', '{{scene}}'])
+  for (const text of ['@Video1', '@Image1', 'same left-to-right order', '{{scene}}'])
     assert.ok(template.includes(text), text);
+  assert.doesNotMatch(template, /\b(red|blue|yellow)\b/i);
   assert.deepEqual(
     inputVariables.find(({ key }) => key === 'characters').validation.options,
     ['1', '2', '3'],
