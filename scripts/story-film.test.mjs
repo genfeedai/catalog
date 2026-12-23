@@ -77,11 +77,31 @@ for (const key of ['story-film-script', 'story-film-widescreen', 'story-film-ill
   });
 }
 
-test('the TV film gets a widescreen picture of every scene', () => {
+for (const [key, ratio] of [['story-film-motion', '9:16'], ['story-film-widescreen', '16:9']]) {
+  test(`${key} films its storyboard picture at ${ratio}`, () => {
+    const { nodes, edges } = read(`workflows/${key}/workflow.json`);
+    const { text } = read('prompts/story-film-motion/prompt.json');
+    const { parameters } = nodes.find(n => n.id === 'animate').data.config;
+    assert.equal(parameters.aspectRatio, ratio);
+    assert.equal(nodes.find(n => n.id === 'direct').data.config.parameters.template, text);
+    assert.ok(edges.some(e => e.source === 'scene' && e.sourceHandle === 'motionPrompt' && e.target === 'direct' && e.targetHandle === 'motionPrompt'));
+    assert.ok(edges.some(e => e.source === 'direct' && e.target === 'animate' && e.targetHandle === 'prompt'));
+    assert.ok(edges.some(e => e.sourceHandle === 'imageUrl' && e.target === 'animate' && e.targetHandle === 'image'));
+    assert.ok(edges.some(e => e.source === 'animate' && e.target === 'output' && e.targetHandle === 'videoUrl'));
+  });
+}
+
+test('both films are joined from a shot of every scene and receive no picture', () => {
   const { nodes, edges } = read('workflows/story-film-render/workflow.json');
-  const widen = nodes.find(n => n.data.config.parameters?.childWorkflowId === 'story-film-widescreen');
-  assert.ok(edges.some(e => e.source === 'scenes' && e.target === widen.id && e.targetHandle === 'items'));
-  assert.ok(edges.some(e => e.source === widen.id && e.target === 'compose' && e.targetHandle === 'wideScenes'));
+  for (const [child, handle] of [['story-film-motion', 'clips'], ['story-film-widescreen', 'wideClips']]) {
+    const film = nodes.find(n => n.data.config.parameters?.childWorkflowId === child);
+    assert.ok(edges.some(e => e.source === 'scenes' && e.target === film.id && e.targetHandle === 'items'));
+    assert.ok(edges.some(e => e.source === film.id && e.target === 'compose' && e.targetHandle === handle));
+  }
+  assert.ok(!nodes.find(n => n.id === 'compose').data.inputVariableKeys.includes('scenes'));
+});
+
+test('the widescreen storyboard frame is drawn at 16:9', () => {
   const draw = read('workflows/story-film-widescreen/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
   const { width, height } = draw.data.config.parameters;
   assert.equal(width / height, 16 / 9);
