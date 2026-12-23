@@ -49,7 +49,8 @@ Keep every node of an episode labelled with that episode's `variationIndex`, and
 
 - The blockout's `duration`, `width` and `height` must match the `videoGen` step, so the guide covers the whole clip.
 - `videoGen` runs Seedance 2.0 Mini on fal, the cheapest Seedance there that takes a guide video. fal bills the guide's seconds as well as the clip's. Its prompt calls the references `@Video1` and `@Image1`.
-- The figures are red, blue and yellow from left to right in the opening frame. The prompt matches them to the people in the picture by that order. Do not name the colors in it: a color with no figure ends up on someone's clothes.
+- The figures walk in from the right, keep turning after the camera and walk out at the end. The prompt describes the same action, so change both together.
+- The figures are red, blue and yellow from left to right once they have walked in. The prompt matches them to the people in the picture by that order. Do not name the colors in it: a color with no figure ends up on someone's clothes.
 - The review gate holds the blockout in `media` and the scene text in `caption`. The paid step reads both from the gate, never from before it.
 
 Run `node --test scripts/blockout-character-orbit.test.mjs` after a change.
