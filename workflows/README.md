@@ -43,6 +43,18 @@ Register `story-film-illustration`, `story-film-motion`, `story-film-speech` and
 
 Keep every node of an episode labelled with that episode's `variationIndex`, and keep the output node last. Run `node --test scripts/micro-drama.test.mjs` after a change.
 
+## Character orbit blockouts
+
+`blockout-character-orbit` draws a gray-box guide video and has the video model follow it. Every angle shares one pivot, the middle of the characters, and the camera goes round once in one direction.
+
+- The blockout's `duration`, `width` and `height` must match the `videoGen` step, so the guide covers the whole clip.
+- `videoGen` runs Seedance 2.0 Mini on fal, the cheapest Seedance there that takes a guide video. fal bills the guide's seconds as well as the clip's. Its prompt calls the references `@Video1` and `@Image1`.
+- The figures walk in from the right, step round after the camera as one group and walk out at the end. They never swap sides in the picture: video models lose track of who is who when they do. The prompt describes the same action, so change both together.
+- The figures are red, blue and yellow from left to right once they have walked in. The prompt matches them to the people in the picture by that order. Do not name the colors in it: a color with no figure ends up on someone's clothes.
+- The review gate holds the blockout in `media` and the scene text in `caption`. The paid step reads both from the gate, never from before it.
+
+Run `node --test scripts/blockout-character-orbit.test.mjs` after a change.
+
 ## Product label videos
 
 `product-label-video` animates a still of a product and keeps its label sharp. Video models smear and rewrite printed text, so the label is not generated: the still carries a marker where the label goes, and after the clip is made the label artwork is painted over the tracked marker in every frame.
