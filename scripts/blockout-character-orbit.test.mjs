@@ -46,7 +46,7 @@ test('the guide covers the whole clip at the same shape', () => {
 
 test('the prompt names both references, every figure color and the scene', () => {
   const { template } = action('promptConstructor').data.config.parameters;
-  for (const text of ['[Video1]', '[Image1]', 'red figure', 'blue figure', 'yellow figure', '{{scene}}'])
+  for (const text of ['@Video1', '@Image1', 'red figure', 'blue figure', 'yellow figure', '{{scene}}'])
     assert.ok(template.includes(text), text);
   assert.deepEqual(
     inputVariables.find(({ key }) => key === 'characters').validation.options,

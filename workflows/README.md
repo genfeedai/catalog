@@ -48,7 +48,7 @@ Keep every node of an episode labelled with that episode's `variationIndex`, and
 `blockout-character-orbit` draws a gray-box guide video and has the video model follow it. Every angle shares one pivot, the middle of the characters, and the camera goes round once in one direction.
 
 - The blockout's `duration`, `width` and `height` must match the `videoGen` step, so the guide covers the whole clip.
-- `videoGen` runs Seedance 2.0. With a guide video attached it costs about a quarter of Seedance 2.5 per second.
+- `videoGen` runs Seedance 2.0 Mini on fal, the cheapest Seedance there that takes a guide video. fal bills the guide's seconds as well as the clip's. Its prompt calls the references `@Video1` and `@Image1`.
 - The figures are red, blue and yellow from left to right in the opening frame. The prompt maps those colors to the people in the picture, so keep the two in step.
 - The review gate holds the blockout in `media` and the scene text in `caption`. The paid step reads both from the gate, never from before it.
 
