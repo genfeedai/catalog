@@ -14,11 +14,14 @@ const hooks = load('ugc-hook-test');
 const branchOf = (node) => node.data.config.variationIndex;
 const BRANCHES = [1, 2, 3, 4, 5];
 
-test('the demo start frame is drawn from the character first, then the product photo', () => {
-  assert.deepEqual(
-    into(demo, 'still').filter((edge) => ['image', 'references'].includes(edge.targetHandle)).map((edge) => [edge.targetHandle, edge.source]),
-    [['image', 'input-character'], ['references', 'input-productImage']],
-  );
+test('each start frame is drawn from the person first, then the product photo', () => {
+  // The prompts call them image 1 and image 2. One edge alone would reach the action as a string, not a list.
+  for (const [workflow, person] of [[demo, 'input-character'], [hooks, 'opening-frame']]) {
+    assert.deepEqual(
+      into(workflow, 'still').filter((edge) => edge.targetHandle !== 'prompt').map((edge) => [edge.targetHandle, edge.source]),
+      [['references', person], ['references', 'input-productImage']],
+    );
+  }
   assert.match(template(demo, 'prompt-still'), /woman in image 1.*If there is an image 2, it shows the real product/s);
 });
 

@@ -1027,11 +1027,11 @@
       "targetHandle": "prompt"
     },
     {
-      "id": "e-input-character-still-image",
+      "id": "e-input-character-still-references",
       "source": "input-character",
       "target": "still",
       "sourceHandle": "value",
-      "targetHandle": "image"
+      "targetHandle": "references"
     },
     {
       "id": "e-input-productImage-still-references",

@@ -1098,11 +1098,11 @@
       "targetHandle": "video"
     },
     {
-      "id": "e-opening-frame-still-image",
+      "id": "e-opening-frame-still-references",
       "source": "opening-frame",
       "target": "still",
       "sourceHandle": "image",
-      "targetHandle": "image"
+      "targetHandle": "references"
     },
     {
       "id": "e-input-productImage-still-references",
