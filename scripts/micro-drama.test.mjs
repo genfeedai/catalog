@@ -57,3 +57,14 @@ test('every placeholder in a prompt is wired, and optional text has a default', 
     if (!input.required && input.type === 'text') assert.ok(input.defaultValue, input.key);
   }
 });
+
+test('a shot prompt describes only the characters in that shot', () => {
+  const castReaders = edges.filter((edge) => edge.source === 'cast-text').map((edge) => edge.target);
+  const extracts = nodes.filter((node) => /-shot-\d-extract$/.test(node.id)).map((node) => node.id);
+  assert.equal(extracts.length, 18);
+  // The whole cast in a clip prompt made a character walk into a shot they are not in.
+  assert.deepEqual(castReaders.sort(), ['prompt-cast-sheet', ...extracts].sort());
+  for (const id of extracts) {
+    assert.match(byId.get(id).data.config.parameters.template, /only the characters who are on screen in SHOT \d/);
+  }
+});
