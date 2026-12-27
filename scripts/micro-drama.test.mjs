@@ -68,3 +68,22 @@ test('a shot prompt describes only the characters in that shot', () => {
     assert.match(byId.get(id).data.config.parameters.template, /only the characters who are on screen in SHOT \d/);
   }
 });
+
+test('every shot is filmed from lines that a first-time viewer can follow', () => {
+  const sourcesInto = (id) => Object.fromEntries(into(id).map((edge) => [edge.targetHandle, edge.source]));
+  for (const episode of episodes.map((number) => `episode-${number}`)) {
+    for (const shot of [1, 2, 3]) {
+      assert.equal(sourcesInto(`${episode}-shot-${shot}-extract`).script, `${episode}-clear-script`);
+    }
+    // The viewer reads the script alone. With the season plan it would know the backstory and pass lines like
+    // "Clara never touched bleach", which meant nothing to a viewer of the pilot.
+    assert.deepEqual(sourcesInto(`${episode}-viewer-prompt`), { script: `${episode}-script` });
+    // The rewrite needs the plan: without it there is no way to say who Clara is.
+    assert.deepEqual(sourcesInto(`${episode}-clear-prompt`), {
+      language: 'input-language',
+      notes: `${episode}-viewer-notes`,
+      script: `${episode}-script`,
+      season: 'season',
+    });
+  }
+});
