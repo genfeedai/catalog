@@ -12,7 +12,10 @@ Skills are not kept here. They live in [genfeedai/skills](https://github.com/gen
 
 ## Presets
 
-Each preset is a folder, `presets/<group>/<key>/preset.json`, with a `cover`: the picture on its shop card, an image on `https://cdn.genfeed.ai/`. Groups:
+Each preset lives in `presets/<group>/<key>/preset.json`. Its required shop card
+`cover` must be `https://cdn.genfeed.ai/assets/cards/presets/<key>.webp`.
+Numbered revisions such as `<key>-3.webp` are also accepted. Use only artwork
+for that preset.
 
 | Group | What it holds |
 | --- | --- |
@@ -20,9 +23,24 @@ Each preset is a folder, `presets/<group>/<key>/preset.json`, with a `cover`: th
 | `ad` | Video ad presets with their prompt sections |
 | `cinematic` | Cinematic short presets with shot plans |
 | `b2b` | B2B playbooks with reference slots and allowed models |
-| `seasonal` | Event looks that restyle a customer photo (Christmas first), run on the `single-image` workflow |
+| `seasonal` | Event photo looks for `single-image` and occasion-specific story films |
+| `story-film` | Reusable questionnaires, scene templates, illustration styles and narrator settings |
 
 `presets/catalog.json` lists the groups and the order the app shows the presets in.
+
+### Editor settings
+
+Three editors offer shortcuts that fill an editable form. Their defaults live
+with the editor because they depend on its controls and limits.
+
+- Storyboard fills the brief, aspect ratio, shot count and runtime budget.
+- Clipper sets the cut mode, maximum clip count and score threshold. The creator supplies the recording.
+- Motion fills the animation prompt, frame count and canvas dimensions within the renderer limits.
+
+These shortcuts have local IDs and translated labels. They have no standalone
+generation or shop listing. MCP lists the preset rows available to the caller
+and uses the same rows for lookup. An editor shortcut ID alone cannot resolve
+a preset.
 
 ## Keys
 
@@ -30,6 +48,6 @@ In every folder the item's folder name is its `key`, and a key never changes: th
 
 ## Changes
 
-Change the catalog by pull request, then run `node scripts/validate.mjs`. The Genfeed app pins this repository at a commit and loads the pinned copy into its database, and the shop sync reads the same files, so a merged change reaches both when the pin moves.
+Run `node scripts/validate.mjs` and `node --test scripts/*.test.mjs` before opening a pull request. The Genfeed app pins this repository at a commit and loads the pinned copy into its database, and the shop sync reads the same files, so a merged change reaches both when the pin moves.
 
 Licensed MIT, like [genfeedai/skills](https://github.com/genfeedai/skills).

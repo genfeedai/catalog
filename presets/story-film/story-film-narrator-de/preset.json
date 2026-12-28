@@ -1,0 +1,37 @@
+{
+  "key": "story-film-narrator-de",
+  "label": "German story narrator",
+  "type": "video",
+  "description": "Warm German narration for an illustrated film or audio story.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-narrator-de.webp",
+  "prompt": "Erzähle warm und ruhig. Sprich zusammengesetzte Wörter deutlich und lass vor dem nächsten Bild eine kleine Pause.",
+  "values": {
+    "language": "de",
+    "model": "elevenlabs/eleven_multilingual_v2",
+    "speed": 0.94,
+    "settings": {
+      "stability": 0.62,
+      "similarityBoost": 0.75
+    },
+    "voices": [
+      {
+        "id": "dFA3XRddYScy6ylAYTIO",
+        "slug": "helmut",
+        "name": "Helmut",
+        "description": "Ein ruhiger Märchenerzähler"
+      },
+      {
+        "id": "iMHt6G42evkXunaDU065",
+        "slug": "stefan",
+        "name": "Stefan",
+        "description": "Sanft, wie eine Gutenachtgeschichte"
+      },
+      {
+        "id": "VNHNa6nN6yJdVF3YRyuF",
+        "slug": "hilde",
+        "name": "Hilde",
+        "description": "Eine ältere Märchenerzählerin"
+      }
+    ]
+  }
+}

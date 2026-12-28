@@ -1,0 +1,37 @@
+{
+  "key": "story-film-narrator-en",
+  "label": "English story narrator",
+  "type": "video",
+  "description": "Warm English narration for an illustrated film or audio story.",
+  "cover": "https://cdn.genfeed.ai/assets/cards/presets/story-film-narrator-en.webp",
+  "prompt": "Read with a warm, intimate voice. Let each sentence settle before turning the page.",
+  "values": {
+    "language": "en",
+    "model": "elevenlabs/eleven_multilingual_v2",
+    "speed": 0.95,
+    "settings": {
+      "stability": 0.62,
+      "similarityBoost": 0.75
+    },
+    "voices": [
+      {
+        "id": "JBFqnCBsd6RMkjVDRZzb",
+        "slug": "george",
+        "name": "George",
+        "description": "A warm storyteller"
+      },
+      {
+        "id": "pqHfZKP75CvOlQylNhV4",
+        "slug": "bill",
+        "name": "Bill",
+        "description": "Older, wise and measured"
+      },
+      {
+        "id": "pFZP5JQG7iQjIQuC4Bku",
+        "slug": "lily",
+        "name": "Lily",
+        "description": "A velvety woman’s voice"
+      }
+    ]
+  }
+}
