@@ -24,10 +24,57 @@ Code-owned system workflows (agent turns, Clipper, publishing, maintenance, the 
 
 Choose an occasion preset such as `christmas-film-kids`. Its `values` link the questionnaire, scene template and illustration style. Resolve title and sample text in the chosen language and replace `{{names}}` with the display names. Show the sample before offering the book. When the film type changes, switch questionnaires. Ask only questions whose `when` condition matches, and discard hidden answers. The three photo modes accept a group photo, individual portraits or descriptions alone.
 
-- Pass a single authorized cast reference in `art.referenceImage` when available. Combine separate portraits into one cast sheet first. Otherwise omit the field. Reuse the same cast description and style prompt for the poster and every scene. Set the poster's top-level `brandId` to the same house brand as `art.brandId`. Only paid orders may request a printable poster.
-- Pass story details alone in `answersJson`. Exclude contact details, uploads, letter and payment data. Use the scene preset prompt as `sceneTemplate` and the occasion prompt as `occasion`. Validate the returned `scriptJson` before generating media. Require 12, 16 or 24 scenes with 4, 5 or 8 motion cues respectively.
+- Pass a single authorized cast reference in `art.referenceImage` when available. Combine separate portraits into one cast sheet first. After the poster is drawn, pass the poster art as the reference of every scene, so the film shows the characters the buyer has already seen. Otherwise omit the field. Reuse the same cast description and style prompt for the poster and every scene. Set the poster's top-level `brandId` to the same house brand as `art.brandId`. Only paid orders may request a printable poster.
+- Pass story details alone in `answersJson`. Exclude contact details, uploads, letter and payment data. Use the scene preset prompt as `sceneTemplate` and the occasion prompt as `occasion`. Validate the returned `scriptJson` before generating media. Require 12, 16 or 24 scenes, each with a motion prompt.
 - Send that same JSON text and its parsed `scenes` to `story-film-scenes`. The review gate holds the script in `caption` and indexed drawing results in `media`. Match each `result.imageUrl` to its scene by index. Apply approved changes before deriving the render inputs.
-- Pass all approved scenes, the subset with motion cues and original zero-based `sceneIndex`, and the ordered spoken lines. Append a purchased adult letter as one final line, up to 400 characters. Add an approved voice ID and house brand ID to the locale narrator preset values. Supply a licensed music URL. The composer matches indexed clips to the motion subset and uses the measured recordings to time the edit.
+- The pictures are the storyboard, never the film. `story-film-render` films every approved scene as its own seven-second shot and joins the shots; a film holds no still.
+- Pass all approved scenes and the ordered spoken lines. Append a purchased adult letter as one final line, up to 400 characters. Add an approved voice ID and house brand ID to the locale narrator preset values. Supply a licensed music URL. The composer plays the shots in scene order and lays the measured recordings over them.
 - Run only purchased add-ons. The book uses illustrated scenes. The children's radio play and closing song use the approved script. Pass the finished song URL to the film render for the credits.
+- The TV film is not a crop and holds nothing upright. `story-film-widescreen` redraws each approved scene at 16:9 and films that frame; the results reach the composer as `wideClips`.
+- The video model is set on the `animate` node of `story-film-motion` and `story-film-widescreen`. To try the workflow cheaply, set it to `prunaai/p-video` and pass two or three scenes.
 
-Register `story-film-illustration`, `story-film-motion` and `story-film-speech` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
+Register `story-film-illustration`, `story-film-motion`, `story-film-speech` and `story-film-widescreen` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
+
+## Micro-dramas
+
+`micro-drama-season` turns one premise into six vertical episodes of 45 seconds. Each episode is one variation, so a run with `variations: 1` makes episode 1 as a pilot and a run without it makes the whole season. The workflow has no review gate: it runs from premise to captioned episodes without stopping.
+
+- One season plan feeds every episode. The cast and location sections are copied from it word for word into the prompts, and one cast sheet and one location sheet are the references of every first frame.
+- Each episode is three clips of 15 seconds joined with hard cuts. The video model generates the dialogue, so a clip starts from its own 9:16 first frame. Voices are kept alike by description only. Listen across the cuts before publishing.
+- A new run writes a new plan. To continue a story, pass the earlier cast sheet as `castReference` and describe the same characters in `cast`.
+
+Keep every node of an episode labelled with that episode's `variationIndex`, and keep the output node last. Run `node --test scripts/micro-drama.test.mjs` after a change.
+
+## UGC ads
+
+`ugc-product-demo` films a new ad. `ugc-hook-test` tests openings on a finished one.
+
+- `productImage` is optional in both, and is image 2 of the start frame when it is given. Prefer it to `productLook`: a label described in words comes out wrong.
+- A spoken line fits at most 3 words per second, so a 5 second shot holds up to 15 words.
+- Every clip prompt bans background music. Music in one shot breaks at the cut to the next.
+- `ugc-hook-test` changes one thing. It cuts the first `hookSeconds` off the ad, films up to five new hooks from the ad's own first frame, and joins each to the same remainder. Each hook is one variation. Keep the settings of the five branches equal, or the test no longer compares hooks.
+- Voices are matched by description only. Listen across the cut before publishing.
+
+Run `node --test scripts/ugc-ads.test.mjs` after a change.
+
+## Character orbit blockouts
+
+`blockout-character-orbit` draws a gray-box guide video and has the video model follow it. Every angle shares one pivot, the middle of the characters, and the camera goes round once in one direction.
+
+- The blockout's `duration`, `width` and `height` must match the `videoGen` step, so the guide covers the whole clip.
+- `videoGen` runs Seedance 2.0 Mini on fal, the cheapest Seedance there that takes a guide video. fal bills the guide's seconds as well as the clip's. Its prompt calls the references `@Video1` and `@Image1`.
+- The figures walk in from the right, step round after the camera as one group and walk out at the end. They never swap sides in the picture: video models lose track of who is who when they do. The prompt describes the same action, so change both together.
+- The figures are red, blue and yellow from left to right once they have walked in. The prompt matches them to the people in the picture by that order. Do not name the colors in it: a color with no figure ends up on someone's clothes.
+- The review gate holds the blockout in `media` and the scene text in `caption`. The paid step reads both from the gate, never from before it.
+
+Run `node --test scripts/blockout-character-orbit.test.mjs` after a change.
+
+## Product label videos
+
+`product-label-video` animates a still of a product and keeps its label sharp. Video models smear and rewrite printed text, so the label is not generated: the still carries a marker where the label goes, and after the clip is made the label artwork is painted over the tracked marker in every frame.
+
+- Give the marker and the label as flat images with the same proportions. The marker is the pattern printed on the product in the still; it needs enough texture to track.
+- `shape` is `can` for cans, bottles and other cylinders and `box` for a flat face. The compositor follows the product's own surface, so the motion prompt keeps the camera locked and the product rigid. A turn of about a quarter is what has been tested.
+- The step fails the run when it cannot find the marker or the product on the first frame. A box face that turns edge-on later in the clip carries no label until it turns back.
+
+Keep the clip's video feeding the composite and the composite feeding the output. Run `node --test scripts/product-label-video.test.mjs` after a change.
