@@ -65,11 +65,10 @@ test('each locale uses the speech workflow model', () => {
   }
 });
 
-for (const key of ['story-film-script', 'story-film-widescreen', 'story-film-illustration', 'story-film-poster', 'story-radio-play', 'story-credits-song']) {
+for (const key of ['story-film-script', 'story-film-illustration', 'story-film-poster', 'story-radio-play', 'story-credits-song']) {
   test(`${key} binds every variable in its published prompt`, () => {
     const { nodes, edges } = read(`workflows/${key}/workflow.json`);
-    const prompt = key === 'story-film-poster' ? 'story-film-illustration' : key;
-    const { text } = read(`prompts/${prompt}/prompt.json`);
+    const { text } = read(`prompts/${key}/prompt.json`);
     const brief = nodes.find(n => n.data.config.actionId === 'promptConstructor');
     assert.equal(brief.data.config.parameters.template, text);
     const handles = edges.filter(e => e.target === brief.id).map(e => e.targetHandle);
@@ -77,32 +76,30 @@ for (const key of ['story-film-script', 'story-film-widescreen', 'story-film-ill
   });
 }
 
-for (const [key, ratio] of [['story-film-motion', '9:16'], ['story-film-widescreen', '16:9']]) {
-  test(`${key} films its storyboard picture at ${ratio}`, () => {
-    const { nodes, edges } = read(`workflows/${key}/workflow.json`);
-    const { text } = read('prompts/story-film-motion/prompt.json');
-    const { parameters } = nodes.find(n => n.id === 'animate').data.config;
-    assert.equal(parameters.aspectRatio, ratio);
-    assert.equal(nodes.find(n => n.id === 'direct').data.config.parameters.template, text);
-    assert.ok(edges.some(e => e.source === 'scene' && e.sourceHandle === 'motionPrompt' && e.target === 'direct' && e.targetHandle === 'motionPrompt'));
-    assert.ok(edges.some(e => e.source === 'direct' && e.target === 'animate' && e.targetHandle === 'prompt'));
-    assert.ok(edges.some(e => e.sourceHandle === 'imageUrl' && e.target === 'animate' && e.targetHandle === 'image'));
-    assert.ok(edges.some(e => e.source === 'animate' && e.target === 'output' && e.targetHandle === 'videoUrl'));
-  });
-}
-
-test('both films are joined from a shot of every scene and receive no picture', () => {
-  const { nodes, edges } = read('workflows/story-film-render/workflow.json');
-  for (const [child, handle] of [['story-film-motion', 'clips'], ['story-film-widescreen', 'wideClips']]) {
-    const film = nodes.find(n => n.data.config.parameters?.childWorkflowId === child);
-    assert.ok(edges.some(e => e.source === 'scenes' && e.target === film.id && e.targetHandle === 'items'));
-    assert.ok(edges.some(e => e.source === film.id && e.target === 'compose' && e.targetHandle === handle));
-  }
-  assert.ok(!nodes.find(n => n.id === 'compose').data.inputVariableKeys.includes('scenes'));
+test('every scene is drawn and filmed as a square', () => {
+  const draw = read('workflows/story-film-illustration/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
+  const { width, height } = draw.data.config.parameters;
+  assert.equal(width, height);
+  const { nodes, edges } = read('workflows/story-film-motion/workflow.json');
+  const { text } = read('prompts/story-film-motion/prompt.json');
+  assert.equal(nodes.find(n => n.id === 'animate').data.config.parameters.aspectRatio, '1:1');
+  assert.equal(nodes.find(n => n.id === 'direct').data.config.parameters.template, text);
+  assert.ok(edges.some(e => e.source === 'scene' && e.sourceHandle === 'motionPrompt' && e.target === 'direct' && e.targetHandle === 'motionPrompt'));
+  assert.ok(edges.some(e => e.source === 'direct' && e.target === 'animate' && e.targetHandle === 'prompt'));
+  assert.ok(edges.some(e => e.sourceHandle === 'imageUrl' && e.target === 'animate' && e.targetHandle === 'image'));
+  assert.ok(edges.some(e => e.source === 'animate' && e.target === 'output' && e.targetHandle === 'videoUrl'));
 });
 
-test('the widescreen storyboard frame is drawn at 16:9', () => {
-  const draw = read('workflows/story-film-widescreen/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
+test('the poster stays upright', () => {
+  const draw = read('workflows/story-film-poster/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
   const { width, height } = draw.data.config.parameters;
-  assert.equal(width / height, 16 / 9);
+  assert.equal(width / height, 9 / 16);
+});
+
+test('both films are joined from one shot of every scene and receive no picture', () => {
+  const { nodes, edges } = read('workflows/story-film-render/workflow.json');
+  const films = nodes.filter(n => edges.some(e => e.source === 'scenes' && e.target === n.id && e.targetHandle === 'items'));
+  assert.deepEqual(films.map(n => n.data.config.parameters.childWorkflowId), ['story-film-motion']);
+  assert.ok(edges.some(e => e.source === films[0].id && e.target === 'compose' && e.targetHandle === 'clips'));
+  assert.ok(!nodes.find(n => n.id === 'compose').data.inputVariableKeys.includes('scenes'));
 });
