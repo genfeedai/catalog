@@ -47,12 +47,13 @@ Keep every node of an episode labelled with that episode's `variationIndex`, and
 
 ## UGC ads
 
-`ugc-product-demo` films a new ad. `ugc-hook-test` tests openings on a finished one.
+`ugc-product-demo` films a new ad. `ugc-hook-test` tests openings on a finished one. `ugc-talking-video` is one 15 second take of a person saying a pitch, without a product shot or captions.
 
 - `productImage` is optional in both, and is image 2 of the start frame when it is given. Prefer it to `productLook`: a label described in words comes out wrong.
 - A spoken line fits at most 3 words per second, so a 5 second shot holds up to 15 words.
 - Every clip prompt bans background music. Music in one shot breaks at the cut to the next.
 - `ugc-hook-test` changes one thing. It cuts the first `hookSeconds` off the ad, films up to five new hooks from the ad's own first frame, and joins each to the same remainder. Each hook is one variation. Keep the settings of the five branches equal, or the test no longer compares hooks.
+- `ugc-talking-video` draws an opening frame before the clip, because a single wired image is the first frame of the video. Wire the person's photo straight to the clip and the setup is ignored.
 - Voices are matched by description only. Listen across the cut before publishing.
 
 Run `node --test scripts/ugc-ads.test.mjs` after a change.
