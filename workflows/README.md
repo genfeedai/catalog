@@ -30,10 +30,10 @@ Choose an occasion preset such as `christmas-film-kids`. Its `values` link the q
 - The pictures are the storyboard, never the film. `story-film-render` films every approved scene as its own seven-second shot and joins the shots; a film holds no still.
 - Pass all approved scenes and the ordered spoken lines. Append a purchased adult letter as one final line, up to 400 characters. Add an approved voice ID and house brand ID to the locale narrator preset values. Supply a licensed music URL. The composer plays the shots in scene order and lays the measured recordings over them.
 - Run only purchased add-ons. The book uses illustrated scenes. The children's radio play and closing song use the approved script. Pass the finished song URL to the film render for the credits.
-- The TV film is not a crop and holds nothing upright. `story-film-widescreen` redraws each approved scene at 16:9 and films that frame; the results reach the composer as `wideClips`.
-- The video model is set on the `animate` node of `story-film-motion` and `story-film-widescreen`. To try the workflow cheaply, set it to `prunaai/p-video` and pass two or three scenes.
+- Each scene is drawn once and filmed once, as a square. The composer crops the same shots to 9:16 for phones and to 16:9 for TV, so only the middle 56% of the width or of the height is left. The script, illustration and motion prompts keep faces and the action inside the middle half. Never move them out of it.
+- The video model is set on the `animate` node of `story-film-motion`. To try the workflow cheaply, set it to `prunaai/p-video` and pass two or three scenes.
 
-Register `story-film-illustration`, `story-film-motion`, `story-film-speech` and `story-film-widescreen` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
+Register `story-film-illustration`, `story-film-motion` and `story-film-speech` as child workflows from the same pin. Keep the written-out templates in sync with their prompt files. Run `node --test scripts/story-film.test.mjs` to check the catalog links, questionnaire paths and prompt bindings.
 
 ## Micro-dramas
 
