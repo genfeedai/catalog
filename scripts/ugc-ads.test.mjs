@@ -11,6 +11,7 @@ const template = (workflow, id) =>
 
 const demo = load('ugc-product-demo');
 const hooks = load('ugc-hook-test');
+const talking = load('ugc-talking-video');
 const branchOf = (node) => node.data.config.variationIndex;
 const BRANCHES = [1, 2, 3, 4, 5];
 
@@ -27,6 +28,7 @@ test('each start frame is drawn from the person first, then the product photo', 
 
 test('no UGC clip is asked for music', () => {
   assert.match(template(demo, 'prompt-script'), /No background music/);
+  assert.match(template(talking, 'ai-prompt-constructor-ugc'), /No background music/);
   for (const i of BRANCHES) assert.match(template(hooks, `hook-${i}-clip-prompt`), /No background music/);
 });
 
@@ -65,7 +67,7 @@ test('no hook depends on another, and nothing is filmed before the review', () =
 });
 
 test('every placeholder is wired, and optional text has a default', () => {
-  for (const workflow of [demo, hooks]) {
+  for (const workflow of [demo, hooks, talking]) {
     for (const node of workflow.nodes.filter((item) => action(item) === 'promptConstructor')) {
       const names = [...node.data.config.parameters.template.matchAll(/{{(\w+)}}/g)].map((match) => match[1]);
       assert.deepEqual([...new Set(names)].sort(), into(workflow, node.id).map((edge) => edge.targetHandle).sort(), node.id);
@@ -74,4 +76,12 @@ test('every placeholder is wired, and optional text has a default', () => {
       if (!input.required && input.type === 'text') assert.ok(input.defaultValue, input.key);
     }
   }
+});
+
+test('the talking video starts from the approved frame of the person in the setup', () => {
+  const images = (id) => into(talking, id).filter((edge) => edge.targetHandle !== 'prompt').map((edge) => [edge.targetHandle, edge.source]);
+  assert.deepEqual(images('opening-frame'), [['image', 'workflow-input-avatar']]);
+  assert.deepEqual(images('review-frame'), [['media', 'opening-frame']]);
+  assert.deepEqual(images('generate-ugc-video'), [['image', 'review-frame']]);
+  assert.match(template(talking, 'frame-prompt'), /{{setup}}/);
 });
