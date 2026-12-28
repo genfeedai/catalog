@@ -101,7 +101,7 @@
         "config": {
           "actionId": "imageGen",
           "parameters": {
-            "model": "google/nano-banana-pro",
+            "model": "google/nano-banana-3",
             "width": 2048,
             "height": 1536,
             "resolution": "2K"
@@ -176,9 +176,9 @@
         "config": {
           "actionId": "imageGen",
           "parameters": {
-            "model": "google/nano-banana-pro",
-            "width": 1536,
-            "height": 2752,
+            "model": "google/nano-banana-3",
+            "width": 1152,
+            "height": 2048,
             "resolution": "2K"
           }
         }

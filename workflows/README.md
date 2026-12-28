@@ -78,3 +78,13 @@ Run `node --test scripts/blockout-character-orbit.test.mjs` after a change.
 - The step fails the run when it cannot find the marker or the product on the first frame. A box face that turns edge-on later in the clip carries no label until it turns back.
 
 Keep the clip's video feeding the composite and the composite feeding the output. Run `node --test scripts/product-label-video.test.mjs` after a change.
+
+## Character sheet to activity video
+
+`character-sheet-activity-video` turns one photo into a 15 second video of that person doing an activity.
+
+- The video starts from an opening frame, never from the sheet. A single wired image is the first frame of the clip, so a sheet there would open the video on its grid.
+- Both pictures pass a review gate, and each paid step reads its picture from the gate, never from before it.
+- The activity steps come from the input. Keep them simple: three to five fit in 15 seconds.
+
+Run `node --test scripts/character-sheet-activity-video.test.mjs` after a change.
