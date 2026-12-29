@@ -86,6 +86,7 @@ Keep the clip's video feeding the composite and the composite feeding the output
 
 - The video starts from an opening frame, never from the sheet. A single wired image is the first frame of the clip, so a sheet there would open the video on its grid.
 - Both pictures pass a review gate, and each paid step reads its picture from the gate, never from before it.
+- The outfit replaces the clothes in the photo. Its default is training clothes, to match the default workout. Change the two together.
 - The activity steps come from the input. Keep them simple: three to five fit in 15 seconds.
 
 Run `node --test scripts/character-sheet-activity-video.test.mjs` after a change.

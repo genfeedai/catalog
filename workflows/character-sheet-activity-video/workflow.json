@@ -17,8 +17,8 @@
       "label": "Outfit",
       "type": "text",
       "required": false,
-      "description": "What the person wears in every view and in the video.",
-      "defaultValue": "The same outfit and shoes as in the photo. If the photo does not show the full outfit, complete it with simple, plain pieces in matching colors."
+      "description": "What the person wears in every view and in the video. It replaces the clothes in the photo, so describe clothes that suit the activity.",
+      "defaultValue": "Training clothes for a home workout: a plain black fitted training t-shirt, plain dark grey training shorts that end just above the knee, short white socks and plain black training shoes. No logos."
     },
     {
       "key": "scene",
@@ -67,7 +67,7 @@
           "inputName": "outfit",
           "inputType": "text",
           "required": false,
-          "defaultValue": "The same outfit and shoes as in the photo. If the photo does not show the full outfit, complete it with simple, plain pieces in matching colors."
+          "defaultValue": "Training clothes for a home workout: a plain black fitted training t-shirt, plain dark grey training shorts that end just above the knee, short white socks and plain black training shoes. No logos."
         }
       }
     },
@@ -83,7 +83,7 @@
         "config": {
           "actionId": "promptConstructor",
           "parameters": {
-            "template": "Make one photorealistic character reference sheet of the person in the supplied photo. The photo is the only identity source: keep the face, age, hair, skin tone, marks and body proportions exactly.\n\nLayout: plain white background, two rows of three equal views, evenly spaced, nothing overlapping.\nTop row, full body from head to shoes, standing relaxed with arms at the sides: front, left profile, back.\nBottom row, head and shoulders: front, left profile, back of the head.\n\nOutfit, identical in all six views: {{outfit}}\n\nNeutral expression, even soft studio light, the same scale within each row. Real skin with pores, fine hairs and small asymmetries; no retouching. No text, labels, arrows, borders, props or extra people.",
+            "template": "Make one photorealistic character reference sheet of the person in the supplied photo. The photo is the only identity source: keep the face, age, hair, eye color, skin tone, marks and body proportions exactly. Copy the real color of the irises, including a mix of two colors, and do not darken them.\n\nLayout: plain white background, two rows of three equal views, evenly spaced, nothing overlapping.\nTop row, full body from head to shoes, standing relaxed with arms at the sides: front, left profile, back.\nBottom row, head and shoulders: front, left profile, back of the head.\n\nOutfit, identical in all six views: {{outfit}}\n\nNeutral expression, even soft studio light, the same scale within each row. Real skin with pores, fine hairs and small asymmetries; no retouching. No text, labels, arrows, borders, props or extra people.",
             "variables": {}
           }
         }
@@ -158,7 +158,7 @@
         "config": {
           "actionId": "promptConstructor",
           "parameters": {
-            "template": "The supplied image is a character sheet showing one person from six angles. Make a single new photograph of that person. Do not reproduce the sheet, its grid or its white background.\n\nKeep the face, hair, skin tone, body proportions, outfit and shoes exactly as on the sheet.\n\nPlace: {{scene}}\n\nFraming: one vertical 9:16 phone photo, taken by a phone propped low on the floor and tilted slightly up. The whole body is visible from head to shoes, with space around the person to move. The person stands relaxed in the middle of the space, about to begin.\n\nLook: ordinary phone camera, available light, deep focus, natural skin texture, slight noise. Not a studio shot. One person only. No text, logos, watermark, mirror or visible phone.",
+            "template": "The supplied image is a character sheet showing one person from six angles. Make a single new photograph of that person. Do not reproduce the sheet, its grid or its white background.\n\nKeep the face, hair, eye color, skin tone, body proportions, outfit and shoes exactly as on the sheet. Copy the real color of the irises, including a mix of two colors, and do not darken them.\n\nPlace: {{scene}}\n\nFraming: one vertical 9:16 phone photo, taken by a phone propped low on the floor and tilted slightly up. The whole body is visible from head to shoes, with space around the person to move. The person stands relaxed in the middle of the space, about to begin.\n\nLook: ordinary phone camera, available light, deep focus, natural skin texture, slight noise. Not a studio shot. One person only. No text, logos, watermark, mirror or visible phone.",
             "variables": {}
           }
         }
@@ -233,7 +233,7 @@
         "config": {
           "actionId": "promptConstructor",
           "parameters": {
-            "template": "Continue from the supplied first frame. The same person records themself with a phone propped on the floor.\n\nKeep the face, hair, body, outfit, shoes, room and light identical from the first frame to the last.\n\nWhat happens, in this order, with a plain jump cut between the steps and roughly equal time for each:\n{{activity}}\n\nCamera: the phone never moves. Locked angle, no zoom, no pan, no handheld shake. The whole body stays in frame.\n\nMovement: real weight, balance and effort, at real speed. Feet stay planted when they carry weight. Hands keep five fingers and never pass through the body or any object. Objects keep their number, shape and place.\n\nSound: only the room, footsteps, breathing and contact with the floor. No speech and no music.\n\nNo on-screen text, captions, logos, filters, slow motion or extra people.",
+            "template": "Continue from the supplied first frame. The same person records themself with a phone propped on the floor.\n\nKeep the face, hair, eye color, body, outfit, shoes, room and light identical from the first frame to the last.\n\nWhat happens, in this order, with a plain jump cut between the steps and roughly equal time for each:\n{{activity}}\n\nCamera: the phone never moves. Locked angle, no zoom, no pan, no handheld shake. The whole body stays in frame.\n\nMovement: real weight, balance and effort, at real speed. Feet stay planted when they carry weight. Hands keep five fingers and never pass through the body or any object. Objects keep their number, shape and place.\n\nSound: only the room, footsteps, breathing and contact with the floor. No speech and no music.\n\nNo on-screen text, captions, logos, filters, slow motion or extra people.",
             "variables": {}
           }
         }
