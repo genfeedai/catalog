@@ -85,3 +85,12 @@ test('the talking video starts from the approved frame of the person in the setu
   assert.deepEqual(images('generate-ugc-video'), [['image', 'review-frame']]);
   assert.match(template(talking, 'frame-prompt'), /{{setup}}/);
 });
+
+test('the phone of the talking video stands on its own, so the hands are free to gesture', () => {
+  for (const id of ['frame-prompt', 'ai-prompt-constructor-ugc']) {
+    const prompt = template(talking, id);
+    assert.match(prompt, /phone stands propped/, id);
+    assert.match(prompt, /no arm reaches toward the lens/i, id);
+    assert.doesNotMatch(prompt, /arm's length|handheld/, id);
+  }
+});
