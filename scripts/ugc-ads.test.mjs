@@ -94,3 +94,10 @@ test('the phone of the talking video stands on its own, so the hands are free to
     assert.doesNotMatch(prompt, /arm's length|handheld/, id);
   }
 });
+
+test('the talking video keeps the eye color and frames the head without empty space above it', () => {
+  for (const id of ['frame-prompt', 'ai-prompt-constructor-ugc']) {
+    assert.match(template(talking, id), /keep the face[^.]*eye color/i, id);
+  }
+  assert.match(template(talking, 'frame-prompt'), /only a little space above the head/);
+});

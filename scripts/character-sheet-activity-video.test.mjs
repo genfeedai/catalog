@@ -37,3 +37,18 @@ test('every placeholder is wired, and only the photo is required', () => {
     if (!input.required) assert.ok(input.defaultValue, input.key);
   }
 });
+
+test('the default outfit suits the default workout', () => {
+  const input = workflow.inputVariables.find((item) => item.key === 'outfit');
+  assert.match(input.defaultValue, /training/i);
+  assert.doesNotMatch(input.defaultValue, /as in the photo/i);
+  const node = workflow.nodes.find((item) => item.id === into('sheet-prompt').find((edge) => edge.targetHandle === 'outfit').source);
+  assert.equal(node.data.config.defaultValue, input.defaultValue);
+});
+
+test('every step keeps the eye color', () => {
+  for (const id of ['sheet-prompt', 'frame-prompt', 'video-prompt']) {
+    const { template } = workflow.nodes.find((node) => node.id === id).data.config.parameters;
+    assert.match(template, /keep the face[^.]*eye color/i, id);
+  }
+});
