@@ -76,13 +76,16 @@ for (const key of ['story-film-script', 'story-film-illustration', 'story-film-p
   });
 }
 
-test('every scene is drawn and filmed as a square', () => {
-  const draw = read('workflows/story-film-illustration/workflow.json').nodes.find(n => n.data.config.actionId === 'imageGen');
-  const { width, height } = draw.data.config.parameters;
-  assert.equal(width, height);
+test('a scene is drawn and filmed in the format of the film', () => {
+  const art = read('workflows/story-film-illustration/workflow.json');
+  const draw = art.nodes.find(n => n.data.config.actionId === 'imageGen').data;
+  for (const key of ['width', 'height']) {
+    assert.ok(draw.inputVariableKeys.includes(key));
+    assert.equal(art.inputVariables.find(v => v.key === key).defaultValue, draw.config.parameters[key]);
+  }
   const { nodes, edges } = read('workflows/story-film-motion/workflow.json');
   const { text } = read('prompts/story-film-motion/prompt.json');
-  assert.equal(nodes.find(n => n.id === 'animate').data.config.parameters.aspectRatio, '1:1');
+  assert.ok(nodes.find(n => n.id === 'animate').data.inputVariableKeys.includes('aspectRatio'));
   assert.equal(nodes.find(n => n.id === 'direct').data.config.parameters.template, text);
   assert.ok(edges.some(e => e.source === 'scene' && e.sourceHandle === 'motionPrompt' && e.target === 'direct' && e.targetHandle === 'motionPrompt'));
   assert.ok(edges.some(e => e.source === 'direct' && e.target === 'animate' && e.targetHandle === 'prompt'));
@@ -96,10 +99,14 @@ test('the poster stays upright', () => {
   assert.equal(width / height, 9 / 16);
 });
 
-test('both films are joined from one shot of every scene and receive no picture', () => {
+test('a film is joined from one shot of every scene in its format and receives no picture', () => {
   const { nodes, edges } = read('workflows/story-film-render/workflow.json');
   const films = nodes.filter(n => edges.some(e => e.source === 'scenes' && e.target === n.id && e.targetHandle === 'items'));
   assert.deepEqual(films.map(n => n.data.config.parameters.childWorkflowId), ['story-film-motion']);
   assert.ok(edges.some(e => e.source === films[0].id && e.target === 'compose' && e.targetHandle === 'clips'));
-  assert.ok(!nodes.find(n => n.id === 'compose').data.inputVariableKeys.includes('scenes'));
+  assert.ok(edges.some(e => e.source === 'aspectRatio' && e.target === 'shot' && e.targetHandle === 'aspectRatio'));
+  assert.ok(edges.some(e => e.source === 'shot' && e.target === films[0].id && e.targetHandle === 'baseInput'));
+  const { inputVariableKeys } = nodes.find(n => n.id === 'compose').data;
+  assert.ok(inputVariableKeys.includes('aspectRatio'));
+  assert.ok(!inputVariableKeys.includes('scenes'));
 });
