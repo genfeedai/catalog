@@ -60,3 +60,16 @@ test('a finished image or video reaches its output by the name the step gives it
     }
   }
 });
+
+test('an optional input left out of a run leaves no placeholder in a prompt', () => {
+  for (const { name: key } of readdirSync(WORKFLOWS, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+    const { edges = [], inputVariables = [], nodes } = load(key);
+    for (const { source, target, targetHandle } of edges) {
+      const name = nodes.find((node) => node.id === source).data.config?.inputName;
+      const input = inputVariables.find((variable) => variable.key === name);
+      const template = nodes.find((node) => node.id === target).data.config?.parameters?.template;
+      if (!input || input.required || !template?.includes(`{{${targetHandle}}}`)) continue;
+      assert.notEqual(input.defaultValue ?? undefined, undefined, `${key}: ${name}`);
+    }
+  }
+});
