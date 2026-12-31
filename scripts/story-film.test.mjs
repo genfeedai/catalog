@@ -110,3 +110,17 @@ test('a film is joined from one shot of every scene in its format and receives n
   assert.ok(inputVariableKeys.includes('aspectRatio'));
   assert.ok(!inputVariableKeys.includes('scenes'));
 });
+
+test('a customer fills in plain fields for the art and the narrator', () => {
+  const fed = (key, id) => new Set(read(`workflows/${key}/workflow.json`).edges.filter(e => e.target === id).map(e => e.targetHandle));
+  assert.deepEqual(fed('story-film-scenes', 'art'), new Set(['characters', 'style', 'referenceImage', 'brandId']));
+  for (const key of ['story-film-render', 'story-radio-play']) {
+    assert.deepEqual(fed(key, 'voice'), new Set(['voiceId', 'speed', 'settings', 'language', 'brandId']));
+  }
+});
+
+test('a film without separate lines reads the narration of its scenes', () => {
+  const { inputVariables, nodes } = read('workflows/story-film-render/workflow.json');
+  assert.equal(inputVariables.find(v => v.key === 'lines').required, false);
+  assert.equal(nodes.find(n => n.id === 'read').data.config.parameters.itemsFallback, 'scenes.narration');
+});
