@@ -13,6 +13,7 @@ for (const { name: key } of readdirSync(WORKFLOWS, { withFileTypes: true }).filt
       nodes.some(
         (node) =>
           node.data.inputVariableKeys?.includes(name) ||
+          JSON.stringify(node.data.config).includes(`\${${name}}`) ||
           (node.type === 'workflowInput' &&
             (node.data.config.inputName ?? node.id) === name &&
             edges.some((edge) => edge.source === node.id)),
@@ -71,5 +72,18 @@ test('an optional input left out of a run leaves no placeholder in a prompt', ()
       if (!input || input.required || !template?.includes(`{{${targetHandle}}}`)) continue;
       assert.notEqual(input.defaultValue ?? undefined, undefined, `${key}: ${name}`);
     }
+  }
+});
+
+test('every value a step takes from the run is an input of the workflow', () => {
+  for (const { name: key } of readdirSync(WORKFLOWS, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+    const { inputVariables = [], nodes } = load(key);
+    const declared = new Set(inputVariables.map((variable) => variable.key));
+    for (const { data, id } of nodes)
+      for (const name of [
+        ...(data.inputVariableKeys ?? []),
+        ...[...JSON.stringify(data.config ?? {}).matchAll(/\$\{([^}]+)\}/g)].map(([, match]) => match),
+      ])
+        assert.ok(declared.has(name), `${key}: ${id} takes ${name}`);
   }
 });
